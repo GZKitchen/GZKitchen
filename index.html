@@ -52,7 +52,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0F1110; }
     ::-webkit-scrollbar-thumb { background: #2D3330; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #C88A55; }
@@ -65,7 +65,6 @@
   ====================================================================== -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2">
-      <!-- Brand Logo -->
       <a href="#home" class="flex items-center gap-2 sm:gap-3 group shrink-0">
         <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-white transition shrink-0">
           <i data-lucide="flame" class="w-4 h-4 lg:w-5 lg:h-5"></i>
@@ -76,7 +75,6 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation (PC/Laptop) -->
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
         <a href="#about" class="hover:text-teak transition" data-i18n="nav_about">Vibe & Story</a>
         <a href="#signatures" class="hover:text-teak transition" data-i18n="nav_signatures">Signatures</a>
@@ -84,7 +82,6 @@
         <a href="#location" class="hover:text-teak transition" data-i18n="nav_location">Location</a>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <button id="langToggle" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition whitespace-nowrap shrink-0">
           EN/ID
@@ -99,7 +96,7 @@
   </header>
 
   <!-- =====================================================================
-       HERO SECTION (BALANCED MOBILE & DESKTOP)
+       HERO SECTION
   ====================================================================== -->
   <section id="home" class="relative min-h-[82vh] lg:min-h-screen flex items-center pt-20 lg:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0">
@@ -141,12 +138,11 @@
   </section>
 
   <!-- =====================================================================
-       VIBE & STORY SECTION (MODERATE PHOTO HEIGHT ON MOBILE, TALL ON PC)
+       VIBE & STORY SECTION
   ====================================================================== -->
   <section id="about" class="py-16 lg:py-24 bg-surface border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <!-- Dual Image Grid -->
         <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
           <div class="space-y-3.5 sm:space-y-4">
             <img id="aboutDayImg" src="" alt="Tropical Daylight Seating"
@@ -169,7 +165,6 @@
           </div>
         </div>
 
-        <!-- Copy -->
         <div>
           <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="about_eyebrow">THE EXPERIENCE</span>
           <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-2 lg:mt-3 mb-4 lg:mb-6" data-i18n="about_heading">
@@ -221,32 +216,19 @@
   </section>
 
   <!-- =====================================================================
-       FULL MENU SECTION (PHOTO SHEETS + ZOOM LIGHTBOX)
+       FULL MENU SECTION (2 MENU SHEETS + ZOOM IN / ZOOM OUT MODAL)
   ====================================================================== -->
   <section id="menu" class="py-16 lg:py-24 bg-surface border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-8 lg:mb-10">
+      <div class="text-center max-w-2xl mx-auto mb-8 lg:mb-12">
         <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="menu_eyebrow">COMPLETE CATALOG</span>
         <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2 mb-3 lg:mb-4" data-i18n="menu_heading">Full Food & Drink Menu</h2>
         <p class="text-gray-400 text-xs sm:text-sm lg:text-base" data-i18n="menu_desc">
-          Browse our official menu sheets below. Click or tap any menu page to open full-screen zoom for easy reading.
+          Select either menu sheet below to open a high-detail viewer with Zoom In and Zoom Out controls.
         </p>
       </div>
 
-      <!-- Filter Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 lg:gap-3 mb-8 lg:mb-10">
-        <button data-filter="all" class="menu-filter-btn active px-4 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold bg-crimson text-white transition" data-i18n="filter_all">
-          All Menu Pages
-        </button>
-        <button data-filter="food" class="menu-filter-btn px-4 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold bg-surfaceLight text-gray-300 hover:text-white border border-white/10 transition" data-i18n="filter_food">
-          Food Menu
-        </button>
-        <button data-filter="drink" class="menu-filter-btn px-4 lg:px-5 py-2 lg:py-2.5 rounded-full text-xs lg:text-sm font-semibold bg-surfaceLight text-gray-300 hover:text-white border border-white/10 transition" data-i18n="filter_drink">
-          Drinks & Cocktails
-        </button>
-      </div>
-
-      <!-- Menu Photo Sheets Grid -->
+      <!-- 2 Menu Sheets Grid (Food Menu & Drink Menu) -->
       <div id="menuSheetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
 
       <p class="text-center text-[11px] lg:text-xs text-gray-500 mt-7 lg:mt-8 tracking-wide uppercase">
@@ -262,7 +244,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-        <!-- Chope Official Reservation Card -->
         <div class="lg:col-span-5 bg-surface rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/15 border border-crimson/30 text-crimson text-[11px] font-bold uppercase tracking-wider mb-5">
@@ -311,7 +292,6 @@
           </a>
         </div>
 
-        <!-- Interactive Google Map -->
         <div class="lg:col-span-7 rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 min-h-[260px] lg:min-h-[380px] bg-surface relative">
           <iframe
             title="Ground Zero Kitchen Location Map"
@@ -345,27 +325,45 @@
   </footer>
 
   <!-- =====================================================================
-       FULLSCREEN ZOOM LIGHTBOX MODAL
+       INTERACTIVE ZOOM VIEWER MODAL (ZOOM IN / ZOOM OUT / RESET / DRAG)
   ====================================================================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col">
-    <div class="flex items-center justify-between px-4 sm:px-8 py-3.5 border-b border-white/10 bg-charcoal/80 gap-3">
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col select-none">
+    <div class="flex flex-wrap items-center justify-between px-3.5 sm:px-6 py-3 border-b border-white/10 bg-charcoal/90 gap-2">
       <div class="min-w-0">
-        <h3 id="lightboxTitle" class="text-white font-semibold text-xs sm:text-base truncate">Menu Preview</h3>
-        <p id="lightboxSub" class="text-[11px] sm:text-xs text-gray-400 truncate">Click image or press Zoom button to magnify</p>
+        <h3 id="lightboxTitle" class="text-white font-semibold text-xs sm:text-base truncate">Menu Viewer</h3>
+        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Use Zoom In / Zoom Out or drag to read details</p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="lightboxZoomBtn" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
-          <i data-lucide="zoom-in" class="w-4 h-4 text-teak"></i>
-          <span id="zoomBtnText">Zoom In (1.8x)</span>
+
+      <!-- Zoom Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="zoomOutBtn" type="button" title="Zoom Out"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+          <i data-lucide="zoom-out" class="w-4 h-4 text-teak"></i>
+          <span class="hidden sm:inline">Zoom Out</span>
         </button>
-        <button id="lightboxCloseBtn" class="p-2 rounded-xl bg-crimson/20 hover:bg-crimson text-white transition" aria-label="Close">
-          <i data-lucide="x" class="w-5 h-5"></i>
+
+        <button id="zoomResetBtn" type="button" title="Reset Zoom"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-teak text-xs font-bold min-w-[52px] text-center transition">
+          100%
+        </button>
+
+        <button id="zoomInBtn" type="button" title="Zoom In"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+          <i data-lucide="zoom-in" class="w-4 h-4 text-teak"></i>
+          <span class="hidden sm:inline">Zoom In</span>
+        </button>
+
+        <button id="lightboxCloseBtn" type="button" aria-label="Close"
+                class="p-2 rounded-xl bg-crimson/25 hover:bg-crimson text-white transition ml-1">
+          <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="lightboxViewport" class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8 cursor-zoom-in">
-      <img id="lightboxImg" src="" alt="Zoomed Preview" class="max-h-[82vh] w-auto object-contain rounded-lg shadow-2xl transition-transform duration-300 origin-top" />
+    <!-- Scrollable & Draggable Canvas -->
+    <div id="lightboxViewport" class="flex-1 overflow-auto flex items-center justify-center p-3 sm:p-8 cursor-grab active:cursor-grabbing">
+      <img id="lightboxImg" src="" alt="Menu Preview"
+           class="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl transition-transform duration-200 origin-center" />
     </div>
   </div>
 
@@ -436,24 +434,23 @@
           descId: 'Sayap ayam saus BBQ, pasta, dan aneka hidangan sharing yang pas menemani santai malam.'
         }
       ],
+      // 2 Menu Sheets (Export gambar dari PDF Food & Drink Menu ke folder images/)
       menuSheets: [
         {
           id: 'food-menu',
-          category: 'food',
           src: 'images/menu-food.jpg',
           fallback: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1200&q=80',
-          titleEn: 'Food Menu — All Bites, Mains, Steaks & Local Delicacy',
+          titleEn: 'Food Menu — Small Bites, Mains, Steak & Local Delicacy',
           titleId: 'Menu Makanan — Small Bites, Mains, Steak & Local Delicacy',
           badgeEn: 'FOOD MENU',
           badgeId: 'MENU MAKANAN'
         },
         {
           id: 'drink-menu',
-          category: 'drink',
           src: 'images/menu-drinks.jpg',
           fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80',
-          titleEn: 'Drink Menu — Fresh Juices, Coffee, Beers & Buy 1 Get 1 Cocktails',
-          titleId: 'Menu Minuman — Jus Segar, Kopi, Bir & Promo Buy 1 Get 1 Cocktail',
+          titleEn: 'Drink Menu — Juices, Coffee, Beers & Buy 1 Get 1 Cocktails',
+          titleId: 'Menu Minuman — Jus, Kopi, Bir & Promo Buy 1 Get 1 Cocktail',
           badgeEn: 'DRINK MENU',
           badgeId: 'MENU MINUMAN'
         }
@@ -489,11 +486,8 @@
         sig_sub: 'Our most-loved plates straight from @groundzerokitchen. Tap any photo to inspect in full detail.',
         menu_eyebrow: 'COMPLETE CATALOG',
         menu_heading: 'Full Food & Drink Menu',
-        menu_desc: 'Browse our official menu sheets below. Click or tap any menu page to open full-screen zoom for easy reading.',
-        filter_all: 'All Menu Pages',
-        filter_food: 'Food Menu',
-        filter_drink: 'Drinks & Cocktails',
-        zoom_hint: 'Click to Zoom',
+        menu_desc: 'Select either menu sheet below to open a high-detail viewer with Zoom In and Zoom Out controls.',
+        zoom_hint: 'Click to Open & Zoom',
         res_badge: 'Instant Table Confirmation',
         res_title: 'Reserve Your Table',
         res_desc: 'Planning a group dinner, date night, or late-night drinks in Legian? Secure your spot instantly through our official Chope booking partner.',
@@ -528,11 +522,8 @@
         sig_sub: 'Hidangan paling favorit dari @groundzerokitchen. Klik foto untuk melihat detail lebih besar.',
         menu_eyebrow: 'KATALOG LENGKAP',
         menu_heading: 'Full Menu Makanan & Minuman',
-        menu_desc: 'Lihat lembaran menu resmi kami di bawah ini. Klik atau ketuk gambar menu untuk memperbesar layar penuh.',
-        filter_all: 'Semua Halaman',
-        filter_food: 'Menu Makanan',
-        filter_drink: 'Menu Minuman & Koktail',
-        zoom_hint: 'Klik untuk Perbesar',
+        menu_desc: 'Klik salah satu lembaran menu di bawah untuk membuka tampilan detail dengan tombol Zoom In dan Zoom Out.',
+        zoom_hint: 'Klik untuk Buka & Zoom',
         res_badge: 'Konfirmasi Meja Instan',
         res_title: 'Reservasi Meja Anda',
         res_desc: 'Berencana makan malam bersama keluarga, pasangan, atau bersantai malam di Legian? Amankan meja Anda langsung lewat mitra resmi Chope kami.',
@@ -542,8 +533,10 @@
     };
 
     let currentLang = 'en';
-    let currentMenuFilter = 'all';
-    let isZoomed = false;
+    let zoomScale = 1;
+    const MIN_ZOOM = 0.75;
+    const MAX_ZOOM = 3;
+    const ZOOM_STEP = 0.25;
 
     function setImgWithFallback(imgEl, assetObj) {
       imgEl.src = assetObj.src;
@@ -593,17 +586,13 @@
       const grid = document.getElementById('menuSheetsGrid');
       grid.innerHTML = '';
 
-      const filtered = SITE_ASSETS.menuSheets.filter(sheet =>
-        currentMenuFilter === 'all' ? true : sheet.category === currentMenuFilter
-      );
-
-      filtered.forEach((sheet) => {
+      SITE_ASSETS.menuSheets.forEach((sheet) => {
         const title = currentLang === 'en' ? sheet.titleEn : sheet.titleId;
         const badge = currentLang === 'en' ? sheet.badgeEn : sheet.badgeId;
         const zoomLabel = I18N[currentLang].zoom_hint;
 
         const card = document.createElement('div');
-        card.className = 'group bg-charcoal rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 hover:border-teak/60 transition duration-300 shadow-xl cursor-zoom-in flex flex-col';
+        card.className = 'group bg-charcoal rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 hover:border-teak/60 transition duration-300 shadow-xl cursor-pointer flex flex-col';
         card.innerHTML = `
           <div class="relative aspect-[16/10] lg:aspect-[4/3] max-h-[250px] lg:max-h-none overflow-hidden bg-black">
             <img src="${sheet.src}" onerror="this.onerror=null;this.src='${sheet.fallback}'" alt="${title}"
@@ -615,7 +604,7 @@
             </span>
 
             <div class="absolute bottom-3 right-3 lg:bottom-4 lg:right-4 px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-[11px] lg:text-xs font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
               <span>${zoomLabel}</span>
             </div>
           </div>
@@ -635,21 +624,37 @@
       lucide.createIcons();
     }
 
+    // Lightbox Zoom & Pan Controls
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxSub = document.getElementById('lightboxSub');
     const lightboxViewport = document.getElementById('lightboxViewport');
-    const zoomBtnText = document.getElementById('zoomBtnText');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
+
+    function applyZoom() {
+      lightboxImg.style.transform = `scale(${zoomScale})`;
+      zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+      if (zoomScale > 1) {
+        lightboxImg.classList.remove('max-h-[80vh]');
+        lightboxViewport.classList.remove('items-center', 'justify-center');
+        lightboxViewport.classList.add('items-start', 'justify-start');
+      } else {
+        lightboxImg.classList.add('max-h-[80vh]');
+        lightboxViewport.classList.add('items-center', 'justify-center');
+        lightboxViewport.classList.remove('items-start', 'justify-start');
+      }
+    }
 
     function openLightbox(src, title, subtitle) {
-      isZoomed = false;
+      zoomScale = 1;
       lightboxImg.src = src;
       lightboxTitle.textContent = title;
       lightboxSub.textContent = subtitle;
-      updateZoomState();
+      applyZoom();
       lightboxModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      lucide.createIcons();
     }
 
     function closeLightbox() {
@@ -657,31 +662,45 @@
       document.body.style.overflow = '';
     }
 
-    function updateZoomState() {
-      if (isZoomed) {
-        lightboxImg.style.transform = 'scale(1.8)';
-        lightboxImg.classList.remove('max-h-[82vh]');
-        lightboxViewport.classList.remove('items-center', 'justify-center', 'cursor-zoom-in');
-        lightboxViewport.classList.add('items-start', 'justify-start', 'cursor-zoom-out');
-        zoomBtnText.textContent = currentLang === 'en' ? 'Reset Zoom (1x)' : 'Normal (1x)';
-      } else {
-        lightboxImg.style.transform = 'scale(1)';
-        lightboxImg.classList.add('max-h-[82vh]');
-        lightboxViewport.classList.add('items-center', 'justify-center', 'cursor-zoom-in');
-        lightboxViewport.classList.remove('items-start', 'justify-start', 'cursor-zoom-out');
-        zoomBtnText.textContent = currentLang === 'en' ? 'Zoom In (1.8x)' : 'Perbesar (1.8x)';
-      }
-    }
-
-    document.getElementById('lightboxZoomBtn').addEventListener('click', () => {
-      isZoomed = !isZoomed;
-      updateZoomState();
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      zoomScale = Math.min(MAX_ZOOM, +(zoomScale + ZOOM_STEP).toFixed(2));
+      applyZoom();
     });
 
-    lightboxImg.addEventListener('click', (e) => {
-      e.stopPropagation();
-      isZoomed = !isZoomed;
-      updateZoomState();
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      zoomScale = Math.max(MIN_ZOOM, +(zoomScale - ZOOM_STEP).toFixed(2));
+      applyZoom();
+    });
+
+    zoomResetBtn.addEventListener('click', () => {
+      zoomScale = 1;
+      applyZoom();
+    });
+
+    // Drag-to-scroll inside zoomed menu viewer
+    let isDragging = false;
+    let startX = 0, startY = 0, scrollLeft = 0, scrollTop = 0;
+
+    lightboxViewport.addEventListener('mousedown', (e) => {
+      if (e.target !== lightboxImg) return;
+      isDragging = true;
+      startX = e.pageX - lightboxViewport.offsetLeft;
+      startY = e.pageY - lightboxViewport.offsetTop;
+      scrollLeft = lightboxViewport.scrollLeft;
+      scrollTop = lightboxViewport.scrollTop;
+    });
+
+    lightboxViewport.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - lightboxViewport.offsetLeft;
+      const y = e.pageY - lightboxViewport.offsetTop;
+      lightboxViewport.scrollLeft = scrollLeft - (x - startX) * 1.2;
+      lightboxViewport.scrollTop = scrollTop - (y - startY) * 1.2;
+    });
+
+    ['mouseup', 'mouseleave'].forEach(evt => {
+      lightboxViewport.addEventListener(evt, () => { isDragging = false; });
     });
 
     document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
@@ -690,20 +709,6 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
-    });
-
-    document.querySelectorAll('.menu-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.menu-filter-btn').forEach(b => {
-          b.classList.remove('bg-crimson', 'text-white');
-          b.classList.add('bg-surfaceLight', 'text-gray-300');
-        });
-        btn.classList.remove('bg-surfaceLight', 'text-gray-300');
-        btn.classList.add('bg-crimson', 'text-white');
-
-        currentMenuFilter = btn.getAttribute('data-filter');
-        renderMenuSheets();
-      });
     });
 
     function applyLanguage() {
