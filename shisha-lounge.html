@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slava Hookah | Shisha Lounge at Ground Zero Kitchen — Legian, Bali</title>
-  <meta name="description" content="Slava Hookah at Ground Zero Kitchen, Jl. Raya Legian No.56x, Kuta, Bali. Explore shisha tobacco brands: Tombacco, Adalya, Alfakher, Darkside, MustHave, Mezza, Duft, Starline, Overdose, and Holligan." />
+  <title>Shisha Lounge — Slava Hookah | Ground Zero Kitchen Legian</title>
+  <meta name="description" content="Enjoy shisha with your friends or try by yourself at Slava Hookah inside Ground Zero Kitchen, Jl. Raya Legian No.56x, Kuta, Bali." />
   <link id="siteFavicon" rel="icon" type="image/png" href="images/logo.png" />
 
   <!-- Tailwind CSS -->
@@ -47,6 +47,7 @@
       color: #F3F4F6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
+      max-width: 100%;
     }
     .glass-nav {
       background: rgba(15, 17, 16, 0.88);
@@ -61,308 +62,475 @@
 </head>
 <body class="antialiased selection:bg-crimson selection:text-white">
 
-  <!-- NAVBAR -->
+  <!-- =====================================================================
+       NAVIGATION BAR (RESPONSIF SEMUA UKURAN HP)
+  ====================================================================== -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
-        <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0">
-          <img id="brandLogoImg" src="images/logo.png" alt="Slava Hookah Logo" class="w-full h-full object-contain scale-[1.65]"
-               onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');" />
-          <i id="brandLogoFallback" data-lucide="flame" class="hidden w-5 h-5 text-crimson"></i>
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
+      <a href="index.html" class="flex items-center gap-1.5 sm:gap-3 group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0">
+          <img id="brandLogoImg" src="images/logo.png" onerror="this.style.display='none';document.getElementById('logoFallback').classList.remove('hidden');"
+               alt="Ground Zero Kitchen Logo" class="w-full h-full object-contain scale-[1.65]" />
+          <i id="logoFallback" data-lucide="flame" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-crimson"></i>
         </div>
-        <div class="leading-none">
-          <span class="font-serif text-sm sm:text-base lg:text-xl font-bold tracking-wide text-white block whitespace-nowrap">SLAVA HOOKAH</span>
-          <span class="text-[9px] lg:text-[10px] tracking-[0.18em] lg:tracking-[0.28em] text-teak uppercase font-semibold block mt-0.5 whitespace-nowrap">Lounge • Legian</span>
+        <div class="leading-none min-w-0">
+          <span class="font-serif text-[11px] min-[375px]:text-xs sm:text-base lg:text-xl font-bold tracking-tight sm:tracking-wide text-white block truncate">SLAVA HOOKAH</span>
+          <span class="text-[8px] min-[375px]:text-[9px] lg:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] text-emerald-300 uppercase font-semibold block mt-0.5 truncate">Ground Zero • Legian</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
-        <a href="index.html" class="hover:text-teak transition">Main Restaurant</a>
-        <a href="#lounge-vibe" class="hover:text-teak transition">Lounge Vibe</a>
-        <a href="#shisha-brands" class="hover:text-teak transition">Shisha Brands</a>
-        <a href="#lounge-location" class="hover:text-teak transition">Maps & Booking</a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="index.html" class="hover:text-teak transition" data-i18n="nav_home">Home</a>
+        <a href="#session" class="hover:text-teak transition" data-i18n="nav_session">The Session</a>
+        <a href="#shisha-menu" class="hover:text-teak transition" data-i18n="nav_menu">Shisha Menu (9:16)</a>
+        <a href="#flavors" class="hover:text-teak transition" data-i18n="nav_flavors">Flavor Brands</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1 min-[375px]:gap-1.5 sm:gap-2.5 shrink-0">
         <a href="index.html"
-           class="px-3 py-2 rounded-full border border-white/15 hover:border-teak text-gray-200 hover:text-teak text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span>Back to Main</span>
+           class="px-2 py-1.5 rounded-lg bg-white/5 border border-white/15 text-[10px] min-[375px]:text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="arrow-left" class="w-3 h-3 text-teak"></i>
+          <span data-i18n="btn_home">Home</span>
         </a>
-        <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9"
-           target="_blank" rel="noopener noreferrer"
-           class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-4 py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>
-          <span>Google Maps</span>
+        <button id="langToggle" type="button"
+                class="px-2 py-1.5 rounded-lg border border-white/15 text-[10px] min-[375px]:text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition whitespace-nowrap">
+          EN/ID
+        </button>
+        <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9" target="_blank" rel="noopener noreferrer"
+           class="bg-crimson hover:bg-crimsonHover text-white text-[10px] min-[375px]:text-[11px] lg:text-sm font-semibold px-2.5 sm:px-3.5 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="map-pin" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+          <span data-i18n="btn_map">Maps</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO LOUNGE -->
-  <section id="lounge-vibe" class="relative min-h-[75vh] lg:min-h-[85vh] flex items-center pt-20 overflow-hidden">
-    <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1800&q=80"
-           onerror="this.onerror=null;this.src='images/interior-night.jpg'"
-           alt="Slava Hookah Lounge Legian" class="w-full h-full object-cover object-center" />
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/45"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/70"></div>
-    </div>
-
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide mb-5">
-          <i data-lucide="wind" class="w-3.5 h-3.5"></i>
-          <span>SLAVA HOOKAH • LEGIAN, BALI</span>
+  <!-- =====================================================================
+       HERO & COPYWRITING INTRO
+  ====================================================================== -->
+  <section class="pt-20 sm:pt-24 lg:pt-28 pb-12 lg:pb-16 bg-charcoal border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-xs font-semibold tracking-wide mb-4">
+          <i data-lucide="wind" class="w-3.5 h-3.5 text-teak shrink-0"></i>
+          <span data-i18n="hero_badge">SLAVA HOOKAH • LEGIAN, BALI</span>
         </div>
 
         <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
-          Smooth Clouds & Nights at<br/>
-          <span class="text-teak italic">Slava Hookah</span> Lounge.
+          <span data-i18n="hero_title_1">Enjoy Your Shisha</span>
+          <span class="text-teak italic" data-i18n="hero_title_2">With Your Friends</span><br/>
+          <span data-i18n="hero_title_3">or Try by Yourself.</span>
         </h1>
 
-        <p class="text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-xl">
-          Enjoy curated shisha tobacco selections from classic blends to bold dark-leaf flavors, paired with cocktails and dining at Ground Zero Kitchen, Jl. Raya Legian No.56x, Kuta.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="#shisha-brands"
-             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition shadow-xl shadow-crimson/25 flex items-center gap-2">
-            <i data-lucide="flame" class="w-4 h-4"></i>
-            <span>Explore 10 Shisha Brands</span>
-          </a>
-          <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9"
-             target="_blank" rel="noopener noreferrer"
-             class="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-teak"></i>
-            <span>Open Slava Hookah Maps</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SHISHA FLAVOR BRANDS SECTION -->
-  <section id="shisha-brands" class="py-16 lg:py-24 bg-surface border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="text-teak text-xs font-bold tracking-[0.25em] uppercase">TOBACCO LINEUP</span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-2">Slava Hookah Shisha Brands</h2>
-        </div>
-        <p class="text-gray-400 text-xs sm:text-sm max-w-md">
-          10 featured shisha flavor brands available at Slava Hookah. Click any card to preview the image larger.
+        <p class="text-gray-300 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl" data-i18n="hero_desc">
+          Whether you are catching up with close friends over cold drinks and bites or taking a quiet solo break in Legian, Slava Hookah is set up for smooth, unhurried sessions at your own pace.
         </p>
       </div>
-
-      <div id="brandsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-6"></div>
     </div>
   </section>
 
-  <!-- MAPS & RESERVATION SECTION -->
-  <section id="lounge-location" class="py-16 lg:py-24 bg-charcoal border-t border-white/5">
+  <!-- =====================================================================
+       SESSION PHOTO + STORY COPY + 9:16 PORTRAIT SHISHA MENU SLOT
+  ====================================================================== -->
+  <section id="session" class="py-14 lg:py-24 bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-surface rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <span class="text-teak text-xs font-bold tracking-[0.25em] uppercase">SLAVA HOOKAH LOCATION</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Find Slava Hookah on Google Maps</h3>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-            Jl. Raya Legian No.56x, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361 — check live pin, directions, and lounge reviews directly on Google Maps.
-          </p>
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left 7 Cols: Shisha Photo + Copywriting -->
+        <div class="lg:col-span-7 space-y-6">
+          <div id="shishaPhotoCard"
+               class="relative rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 bg-charcoal shadow-2xl cursor-pointer group">
+            <img id="shishaVibeImg" src="images/shisha-vibe.jpg"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=1200&q=80'"
+                 alt="People enjoying shisha at Slava Hookah Legian"
+                 class="w-full h-60 sm:h-80 lg:h-[430px] object-cover group-hover:scale-[1.02] transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-transparent"></div>
+
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-tropical/90 border border-emerald-400/30 text-emerald-200 text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+              LIVE VIBE
+            </span>
+
+            <div class="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-teak"></i>
+              <span data-i18n="zoom_hint">Click to Zoom</span>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-32">
+              <p class="font-serif text-lg sm:text-xl font-bold text-white" data-i18n="vibe_caption">
+                Shisha Moments at Slava Hookah
+              </p>
+              <p class="text-xs text-gray-300 mt-0.5" data-i18n="vibe_sub">
+                Chill conversations, rich clouds & laid-back Legian energy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Two Copywriting Cards -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-charcoal rounded-2xl p-5 border border-white/10">
+              <div class="w-9 h-9 rounded-xl bg-tropical/40 border border-emerald-500/30 flex items-center justify-center text-emerald-300 mb-3">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-serif text-base sm:text-lg font-bold text-white mb-1.5" data-i18n="copy_friends_title">
+                Enjoy Your Shisha With Your Friends
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="copy_friends_desc">
+                Gather around one table with your crew, pair your session with drinks and small bites, and keep the night flowing effortlessly.
+              </p>
+            </div>
+
+            <div class="bg-charcoal rounded-2xl p-5 border border-white/10">
+              <div class="w-9 h-9 rounded-xl bg-teak/15 border border-teak/35 flex items-center justify-center text-teak mb-3">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-serif text-base sm:text-lg font-bold text-white mb-1.5" data-i18n="copy_solo_title">
+                Or Try by Yourself Anytime
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="copy_solo_desc">
+                Prefer a relaxed solo session to unwind, listen to music, or test new flavors at your own speed? You are always welcome to take a seat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Map CTA Box -->
+          <div class="bg-charcoal rounded-2xl p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-teak">Jl. Raya Legian No.56x, Kuta</p>
+              <p class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="map_helper">
+                Open exact pin & directions to Slava Hookah on Google Maps.
+              </p>
+            </div>
+            <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span data-i18n="open_gmaps">Open Google Maps</span>
+            </a>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9"
-             target="_blank" rel="noopener noreferrer"
-             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition shadow-lg shadow-crimson/25 flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4"></i>
-            <span>Buka Google Maps Slava Hookah</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-          <a href="index.html"
-             class="bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold px-5 py-3.5 rounded-full transition flex items-center gap-2">
-            <i data-lucide="arrow-left" class="w-4 h-4 text-teak"></i>
-            <span>Kembali ke Ground Zero Kitchen</span>
-          </a>
+        <!-- Right 5 Cols: Dedicated 9:16 Portrait Shisha Menu Slot -->
+        <div id="shisha-menu" class="lg:col-span-5">
+          <div class="bg-charcoal rounded-2xl lg:rounded-3xl p-4 sm:p-6 border border-white/10 shadow-xl">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div>
+                <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-teak block" data-i18n="menu_916_tag">
+                  VERTICAL 9:16 FORMAT
+                </span>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-white" data-i18n="menu_916_title">
+                  Shisha Menu
+                </h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface border border-white/10 text-[10px] font-semibold text-gray-300">
+                9 : 16
+              </span>
+            </div>
+
+            <p class="text-xs text-gray-400 mb-4 leading-relaxed" data-i18n="menu_916_desc">
+              Portrait shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.
+            </p>
+
+            <!-- 9:16 Portrait Frame (object-contain so nothing gets cut off) -->
+            <div id="shishaMenuCard"
+                 class="relative w-full max-w-[340px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black/90 border border-white/15 flex items-center justify-center p-2 cursor-pointer group">
+              <img id="shishaMenuImg" src="images/shisha-menu-9x16.jpg"
+                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=720&h=1280&q=80'"
+                   alt="Slava Hookah Shisha Menu 9:16"
+                   class="w-full h-full object-contain rounded-xl group-hover:scale-[1.01] transition duration-300" />
+
+              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition shadow-lg">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                <span data-i18n="zoom_hint">Click to Zoom</span>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-charcoal border-t border-white/10 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+  <!-- =====================================================================
+       FLAVOR BRANDS OVERVIEW
+  ====================================================================== -->
+  <section id="flavors" class="py-14 lg:py-20 bg-charcoal border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="brands_eyebrow">LINEUP</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1.5" data-i18n="brands_title">10 Shisha Flavor Brands</h2>
+        <p class="text-xs sm:text-sm text-gray-400 mt-2" data-i18n="brands_desc">
+          Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the 9:16 Shisha Menu sheet.
+        </p>
+      </div>
+
+      <div id="brandsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-surface border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
       <div class="flex items-center gap-2">
-        <i data-lucide="flame" class="w-4 h-4 text-crimson"></i>
+        <i data-lucide="wind" class="w-4 h-4 text-emerald-300 shrink-0"></i>
         <span class="font-semibold text-white">SLAVA HOOKAH</span>
         <span>• Ground Zero Kitchen, Legian</span>
       </div>
-      <div class="flex flex-wrap items-center gap-6">
-        <a href="index.html" class="hover:text-teak transition">Main Page</a>
-        <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-teak transition">Google Maps</a>
-        <span>© <span id="yearNow"></span> Slava Hookah</span>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5">
+        <a href="index.html" class="hover:text-teak transition">Main Kitchen</a>
+        <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9" target="_blank" rel="noopener noreferrer" class="text-teak hover:underline">Google Maps</a>
+        <span>© <span id="yearNow"></span> Ground Zero Kitchen</span>
       </div>
     </div>
   </footer>
 
-  <!-- SIMPLE IMAGE PREVIEW MODAL -->
-  <div id="brandModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative max-w-2xl w-full bg-surface rounded-2xl border border-white/15 overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-charcoal">
-        <h3 id="modalBrandTitle" class="font-serif text-base sm:text-lg font-bold text-white">Shisha Brand</h3>
-        <button id="closeBrandModal" type="button" aria-label="Close" class="p-1.5 rounded-lg bg-white/10 hover:bg-crimson text-white transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
+  <!-- =====================================================================
+       ZOOM & FREE-PAN LIGHTBOX MODAL
+  ====================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col select-none">
+    <div class="flex flex-wrap items-center justify-between px-3.5 sm:px-6 py-3 border-b border-white/10 bg-charcoal/95 gap-2 shrink-0">
+      <div class="min-w-0">
+        <h3 id="lightboxTitle" class="text-white font-semibold text-xs sm:text-base truncate">Preview</h3>
+        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Drag untuk geser • Tombol atau scroll untuk zoom • Klik X untuk tutup</p>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="zoomOutBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+          <i data-lucide="zoom-out" class="w-4 h-4 text-teak"></i>
+          <span class="hidden sm:inline">Zoom Out</span>
+        </button>
+        <button id="zoomResetBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-teak text-xs font-bold min-w-[52px] text-center transition">
+          100%
+        </button>
+        <button id="zoomInBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+          <i data-lucide="zoom-in" class="w-4 h-4 text-teak"></i>
+          <span class="hidden sm:inline">Zoom In</span>
+        </button>
+        <button id="lightboxCloseBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-crimson/25 hover:bg-crimson text-white transition ml-1">
+          <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
-      <div class="p-4 bg-black/60 flex items-center justify-center">
-        <img id="modalBrandImg" src="" alt="Shisha Brand Preview" class="max-h-[65vh] w-auto object-contain rounded-xl" />
-      </div>
-      <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-gray-300">
-        <span id="modalBrandDesc">Shisha flavor selection at Slava Hookah.</span>
-        <a href="https://maps.app.goo.gl/NPmePrYhyHCJGbRy9" target="_blank" rel="noopener noreferrer" class="text-teak hover:underline font-semibold shrink-0">
-          Maps →
-        </a>
+    </div>
+
+    <div id="lightboxViewport" class="flex-1 overflow-auto relative bg-black/90">
+      <div id="lightboxStage" class="relative flex items-center justify-center mx-auto my-auto">
+        <img id="lightboxImg" src="" alt="Preview" class="block object-contain rounded-lg shadow-2xl pointer-events-none" />
       </div>
     </div>
   </div>
 
   <script>
-    const SLAVA_MAPS_URL = 'https://maps.app.goo.gl/NPmePrYhyHCJGbRy9';
-
     const SHISHA_BRANDS = [
-      {
-        name: 'Tombacco',
-        style: 'Classic & Rich Blend',
-        desc: 'Traditional full-bodied shisha flavor profile for relaxed lounge sessions.',
-        img: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Adalya',
-        style: 'Sweet & Fruity Crowd Favorite',
-        desc: 'Popular sweet, fruity, and refreshing mixes well-suited for casual groups.',
-        img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Alfakher',
-        style: 'Iconic Mint & Classic Notes',
-        desc: 'Timeless shisha staple known for crisp mint, double apple, and smooth pulls.',
-        img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Darkside',
-        style: 'Dark Leaf • Bold & Punchy',
-        desc: 'Burley-based dark leaf tobacco with deeper intensity and layered flavor notes.',
-        img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'MustHave',
-        style: 'Dark Leaf • Smooth & Aromatic',
-        desc: 'Modern dark tobacco lineup delivering rich aroma and steady session longevity.',
-        img: 'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Mezza',
-        style: 'Vibrant Lounge Flavor',
-        desc: 'Flavorful shisha blends crafted for smooth smoke and easy evening pairings.',
-        img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Duft',
-        style: 'Balanced & Expressive',
-        desc: 'Distinctive flavor combinations offering clean sweetness and crisp finish.',
-        img: 'https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Starline',
-        style: 'Clean & Versatile Mixes',
-        desc: 'Easygoing flavors great on their own or combined for custom lounge mixes.',
-        img: 'https://images.unsplash.com/photo-1509807991255-178400337f9b?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Overdose',
-        style: 'Intense Dark Tobacco',
-        desc: 'High-impact dark leaf blends built for experienced shisha enthusiasts.',
-        img: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        name: 'Holligan',
-        style: 'Bold Modern Character',
-        desc: 'Expressive tobacco blends bringing lively character to late-night sessions.',
-        img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80',
-        fallback: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=80'
-      }
+      '01. Slava Signature',
+      '02. Darkside',
+      '03. Musthave',
+      '04. Tangiers',
+      '05. Adalya',
+      '06. Al Fakher',
+      '07. Fumari',
+      '08. Starbuzz',
+      '09. Social Smoke',
+      '10. Eternal Smoke'
     ];
+
+    const I18N = {
+      en: {
+        nav_home: 'Home',
+        nav_session: 'The Session',
+        nav_menu: 'Shisha Menu (9:16)',
+        nav_flavors: 'Flavor Brands',
+        btn_home: 'Home',
+        btn_map: 'Maps',
+        hero_badge: 'SLAVA HOOKAH • LEGIAN, BALI',
+        hero_title_1: 'Enjoy Your Shisha',
+        hero_title_2: 'With Your Friends',
+        hero_title_3: 'or Try by Yourself.',
+        hero_desc: 'Whether you are catching up with close friends over cold drinks and bites or taking a quiet solo break in Legian, Slava Hookah is set up for smooth, unhurried sessions at your own pace.',
+        zoom_hint: 'Click to Zoom',
+        vibe_caption: 'Shisha Moments at Slava Hookah',
+        vibe_sub: 'Chill conversations, rich clouds & laid-back Legian energy.',
+        copy_friends_title: 'Enjoy Your Shisha With Your Friends',
+        copy_friends_desc: 'Gather around one table with your crew, pair your session with drinks and small bites, and keep the night flowing effortlessly.',
+        copy_solo_title: 'Or Try by Yourself Anytime',
+        copy_solo_desc: 'Prefer a relaxed solo session to unwind, listen to music, or test new flavors at your own speed? You are always welcome to take a seat.',
+        map_helper: 'Open exact pin & directions to Slava Hookah on Google Maps.',
+        open_gmaps: 'Open Google Maps',
+        menu_916_tag: 'VERTICAL 9:16 FORMAT',
+        menu_916_title: 'Shisha Menu',
+        menu_916_desc: 'Portrait shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.',
+        brands_eyebrow: 'LINEUP',
+        brands_title: '10 Shisha Flavor Brands',
+        brands_desc: 'Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the 9:16 Shisha Menu sheet.'
+      },
+      id: {
+        nav_home: 'Beranda',
+        nav_session: 'Suasana',
+        nav_menu: 'Menu Shisha (9:16)',
+        nav_flavors: 'Brand Rasa',
+        btn_home: 'Beranda',
+        btn_map: 'Maps',
+        hero_badge: 'SLAVA HOOKAH • LEGIAN, BALI',
+        hero_title_1: 'Nikmati Shisha',
+        hero_title_2: 'Bareng Teman',
+        hero_title_3: 'atau Coba Sendiri.',
+        hero_desc: 'Entah lagi kumpul santai bareng teman sambil ngobrol dan ngemil, atau pengen me-time tenang sendiri di Legian, Slava Hookah siap nemenin dengan ritme yang rileks.',
+        zoom_hint: 'Klik untuk Zoom',
+        vibe_caption: 'Suasana Shisha di Slava Hookah',
+        vibe_sub: 'Obrolan santai, kepulan halus & nuansa Legian yang nyaman.',
+        copy_friends_title: 'Enjoy Your Shisha With Your Friends',
+        copy_friends_desc: 'Duduk satu meja bareng teman-teman, pesan minuman dan camilan favorit, lalu nikmati malam yang santai tanpa terburu-buru.',
+        copy_solo_title: 'Atau Try by Yourself Kapan Saja',
+        copy_solo_desc: 'Mau santai sendiri sambil dengerin musik atau nyobain varian rasa dengan tenang? Tinggal pilih tempat duduk dan nikmati waktumu.',
+        map_helper: 'Buka titik lokasi & petunjuk arah ke Slava Hookah di Google Maps.',
+        open_gmaps: 'Buka Google Maps',
+        menu_916_tag: 'FORMAT PORTRAIT 9:16',
+        menu_916_title: 'Menu Shisha',
+        menu_916_desc: 'Slot menu shisha ukuran 9:16 memanjang ke atas (images/shisha-menu-9x16.jpg). Tampil penuh tanpa kepotong — klik untuk zoom.',
+        brands_eyebrow: 'PILIHAN',
+        brands_title: '10 Brand Rasa Shisha',
+        brands_desc: 'Pilihan varian klasik, buah, mint, hingga racikan yang lebih bold — detail lengkapnya ada di lembar Menu Shisha 9:16.'
+      }
+    };
+
+    let currentLang = 'en';
 
     function renderBrands() {
       const grid = document.getElementById('brandsGrid');
       grid.innerHTML = '';
-
       SHISHA_BRANDS.forEach((brand) => {
-        const card = document.createElement('article');
-        card.className = 'group bg-charcoal rounded-2xl overflow-hidden border border-white/10 hover:border-teak/60 transition duration-300 flex flex-col cursor-pointer';
-        card.innerHTML = `
-          <div class="relative h-44 overflow-hidden bg-surfaceLight">
-            <img src="${brand.img}" onerror="this.onerror=null;this.src='${brand.fallback}'" alt="${brand.name} Shisha"
-                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/85 backdrop-blur-md border border-white/10 text-[10px] font-bold text-teak uppercase tracking-wider">
-              ${brand.style}
-            </span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-serif text-lg font-bold text-white group-hover:text-teak transition">${brand.name}</h3>
-              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">${brand.desc}</p>
-            </div>
-          </div>
-        `;
-        card.addEventListener('click', () => openBrandModal(brand));
+        const card = document.createElement('div');
+        card.className = 'bg-surface rounded-xl px-4 py-3.5 border border-white/10 hover:border-teak/50 transition text-xs sm:text-sm font-semibold text-gray-200';
+        card.textContent = brand;
         grid.appendChild(card);
       });
     }
 
-    const brandModal = document.getElementById('brandModal');
-    const modalBrandTitle = document.getElementById('modalBrandTitle');
-    const modalBrandImg = document.getElementById('modalBrandImg');
-    const modalBrandDesc = document.getElementById('modalBrandDesc');
+    // Lightbox Zoom & Pan
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxStage = document.getElementById('lightboxStage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxSub = document.getElementById('lightboxSub');
+    const lightboxViewport = document.getElementById('lightboxViewport');
+    const zoomResetBtn = document.getElementById('zoomResetBtn');
 
-    function openBrandModal(brand) {
-      modalBrandTitle.textContent = `${brand.name} — ${brand.style}`;
-      modalBrandDesc.textContent = brand.desc;
-      modalBrandImg.onerror = function () {
-        this.onerror = null;
-        this.src = brand.fallback;
-      };
-      modalBrandImg.src = brand.img;
-      brandModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+    let zoomScale = 1, fitWidth = 0, fitHeight = 0;
+    const MIN_ZOOM = 0.75, MAX_ZOOM = 4, ZOOM_STEP = 0.25;
+
+    function computeFitDimensions() {
+      const vpW = Math.max(240, lightboxViewport.clientWidth - 24);
+      const vpH = Math.max(240, lightboxViewport.clientHeight - 24);
+      const natW = lightboxImg.naturalWidth || 900;
+      const natH = lightboxImg.naturalHeight || 1600;
+      const ratio = Math.min(vpW / natW, vpH / natH, 1);
+      fitWidth = Math.max(160, Math.round(natW * ratio));
+      fitHeight = Math.max(180, Math.round(natH * ratio));
     }
 
-    function closeBrandModal() {
-      brandModal.classList.add('hidden');
+    function applyZoom() {
+      if (!fitWidth || !fitHeight) computeFitDimensions();
+      const targetW = Math.round(fitWidth * zoomScale);
+      const targetH = Math.round(fitHeight * zoomScale);
+      const pad = 24;
+      lightboxStage.style.width = `${Math.max(lightboxViewport.clientWidth, targetW + pad * 2)}px`;
+      lightboxStage.style.height = `${Math.max(lightboxViewport.clientHeight, targetH + pad * 2)}px`;
+      lightboxImg.style.width = `${targetW}px`;
+      lightboxImg.style.height = `${targetH}px`;
+      zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    function setZoomLevel(nextScale) {
+      zoomScale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +nextScale.toFixed(2)));
+      applyZoom();
+    }
+
+    function openLightbox(src, title, subtitle) {
+      zoomScale = 1;
+      fitWidth = 0;
+      fitHeight = 0;
+      lightboxTitle.textContent = title;
+      lightboxSub.textContent = subtitle;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+      lightboxImg.onload = () => {
+        computeFitDimensions();
+        applyZoom();
+        lightboxViewport.scrollLeft = Math.max(0, (lightboxViewport.scrollWidth - lightboxViewport.clientWidth) / 2);
+        lightboxViewport.scrollTop = Math.max(0, (lightboxViewport.scrollHeight - lightboxViewport.clientHeight) / 2);
+      };
+      lightboxImg.src = src;
+      requestAnimationFrame(() => {
+        computeFitDimensions();
+        applyZoom();
+      });
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    document.getElementById('closeBrandModal').addEventListener('click', closeBrandModal);
-    brandModal.addEventListener('click', (e) => {
-      if (e.target === brandModal) closeBrandModal();
+    document.getElementById('shishaPhotoCard').addEventListener('click', () => {
+      openLightbox(
+        document.getElementById('shishaVibeImg').currentSrc || 'images/shisha-vibe.jpg',
+        I18N[currentLang].vibe_caption,
+        I18N[currentLang].vibe_sub
+      );
     });
+
+    document.getElementById('shishaMenuCard').addEventListener('click', () => {
+      openLightbox(
+        document.getElementById('shishaMenuImg').currentSrc || 'images/shisha-menu-9x16.jpg',
+        I18N[currentLang].menu_916_title,
+        I18N[currentLang].menu_916_desc
+      );
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => setZoomLevel(zoomScale + ZOOM_STEP));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => setZoomLevel(zoomScale - ZOOM_STEP));
+    zoomResetBtn.addEventListener('click', () => setZoomLevel(1));
+    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !brandModal.classList.contains('hidden')) closeBrandModal();
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
+    });
+
+    lightboxViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      setZoomLevel(zoomScale + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+    }, { passive: false });
+
+    let dragActive = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+    lightboxViewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      dragActive = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      scrollL = lightboxViewport.scrollLeft;
+      scrollT = lightboxViewport.scrollTop;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragActive) return;
+      lightboxViewport.scrollLeft = scrollL - (e.clientX - startX);
+      lightboxViewport.scrollTop = scrollT - (e.clientY - startY);
+    });
+    window.addEventListener('mouseup', () => { dragActive = false; });
+
+    function applyLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      applyLanguage();
     });
 
     document.getElementById('yearNow').textContent = new Date().getFullYear();
     renderBrands();
+    applyLanguage();
     lucide.createIcons();
   </script>
 </body>
