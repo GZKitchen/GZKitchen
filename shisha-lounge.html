@@ -146,7 +146,6 @@
                  style="touch-action: pan-y;">
             </div>
 
-            <!-- Prev / Next Buttons -->
             <button id="prevFootageBtn" type="button" aria-label="Previous footage"
                     class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-charcoal/80 hover:bg-teak text-white hover:text-charcoal border border-white/15 transition absolute left-3 top-1/2 -translate-y-1/2 z-10 shadow-lg">
               <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -157,7 +156,6 @@
               <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </button>
 
-            <!-- Bottom Bar Inside Footage Frame: Dots + Pause/Play -->
             <div class="px-4 py-3 bg-charcoal/95 border-t border-white/10 flex items-center justify-between gap-3">
               <div id="footageDots" class="flex items-center gap-2"></div>
 
@@ -221,7 +219,7 @@
             <div class="flex items-center justify-between gap-2 mb-2">
               <div>
                 <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-teak block" data-i18n="menu_916_tag">
-                  VERTICAL 9:16 FORMAT
+                  VERTICAL FORMAT
                 </span>
                 <h2 class="font-serif text-lg sm:text-xl font-bold text-white" data-i18n="menu_916_title">
                   Shisha Menu
@@ -233,14 +231,14 @@
             </div>
 
             <p class="text-xs text-gray-400 mb-4 leading-relaxed" data-i18n="menu_916_desc">
-              Portrait shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.
+              Shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.
             </p>
 
             <div id="shishaMenuCard"
                  class="relative w-full max-w-[340px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black/90 border border-white/15 flex items-center justify-center p-2 cursor-pointer group">
               <img id="shishaMenuImg" src="images/shisha-menu-9x16.jpg"
                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=720&h=1280&q=80'"
-                   alt="Slava Hookah Shisha Menu 9:16"
+                   alt="Slava Hookah Shisha Menu"
                    class="w-full h-full object-contain rounded-xl group-hover:scale-[1.01] transition duration-300" />
 
               <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition shadow-lg">
@@ -262,13 +260,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-8">
         <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="brands_eyebrow">LINEUP</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1.5" data-i18n="brands_title">10 Shisha Flavor Brands</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1.5" data-i18n="brands_title">9 Shisha Flavor Brands</h2>
         <p class="text-xs sm:text-sm text-gray-400 mt-2" data-i18n="brands_desc">
-          Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the 9:16 Shisha Menu sheet.
+          Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the Shisha Menu.
         </p>
       </div>
 
-      <div id="brandsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+      <div id="brandsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4"></div>
     </div>
   </section>
 
@@ -326,7 +324,6 @@
   </div>
 
   <script>
-    // Tambah/ganti foto footage shisha cukup di array ini (otomatis ikut ke-slide)
     const SHISHA_FOOTAGE = [
       {
         src: 'images/shisha-vibe.jpg',
@@ -361,16 +358,15 @@
     ];
 
     const SHISHA_BRANDS = [
-      '01. Slava Signature',
-      '02. Darkside',
-      '03. Musthave',
-      '04. Tangiers',
-      '05. Adalya',
-      '06. Al Fakher',
-      '07. Fumari',
-      '08. Starbuzz',
-      '09. Social Smoke',
-      '10. Eternal Smoke'
+      '01. Tobacco',
+      '02. Adalya',
+      '03. Al Fakher',
+      '04. Darkside',
+      '05. Starline',
+      '06. Duft',
+      '07. Musthave',
+      '08. Tangiers',
+      '09. Overdose'
     ];
 
     const I18N = {
@@ -393,12 +389,12 @@
         copy_solo_desc: 'Prefer a relaxed solo session to unwind, listen to music, or test new flavors at your own speed? You are always welcome to take a seat.',
         map_helper: 'Open exact pin & directions to Slava Hookah on Google Maps.',
         open_gmaps: 'Open Google Maps',
-        menu_916_tag: 'VERTICAL 9:16 FORMAT',
+        menu_916_tag: 'VERTICAL FORMAT',
         menu_916_title: 'Shisha Menu',
-        menu_916_desc: 'Portrait shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.',
+        menu_916_desc: 'Shisha menu slot (images/shisha-menu-9x16.jpg). Displays full height without cropping — tap to zoom in.',
         brands_eyebrow: 'LINEUP',
-        brands_title: '10 Shisha Flavor Brands',
-        brands_desc: 'Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the 9:16 Shisha Menu sheet.'
+        brands_title: '9 Shisha Flavor Brands',
+        brands_desc: 'Curated selection across classic, fruity, mint, and bold blends — detailed pricing & pairings are shown on the Shisha Menu.'
       },
       id: {
         nav_home: 'Beranda',
@@ -419,12 +415,12 @@
         copy_solo_desc: 'Mau santai sendiri sambil dengerin musik atau nyobain varian rasa dengan tenang? Tinggal pilih tempat duduk dan nikmati waktumu.',
         map_helper: 'Buka titik lokasi & petunjuk arah ke Slava Hookah di Google Maps.',
         open_gmaps: 'Buka Google Maps',
-        menu_916_tag: 'FORMAT PORTRAIT 9:16',
+        menu_916_tag: 'FORMAT PORTRAIT',
         menu_916_title: 'Menu Shisha',
-        menu_916_desc: 'Slot menu shisha ukuran 9:16 memanjang ke atas (images/shisha-menu-9x16.jpg). Tampil penuh tanpa kepotong — klik untuk zoom.',
+        menu_916_desc: 'Slot menu shisha (images/shisha-menu-9x16.jpg). Tampil penuh tanpa kepotong — klik untuk zoom.',
         brands_eyebrow: 'PILIHAN',
-        brands_title: '10 Brand Rasa Shisha',
-        brands_desc: 'Pilihan varian klasik, buah, mint, hingga racikan yang lebih bold — detail lengkapnya ada di lembar Menu Shisha 9:16.'
+        brands_title: '9 Brand Rasa Shisha',
+        brands_desc: 'Pilihan varian klasik, buah, mint, hingga racikan yang lebih bold — detail lengkapnya ada di Menu Shisha.'
       }
     };
 
@@ -595,7 +591,6 @@
       });
     }
 
-    // Lightbox Zoom & Pan
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxStage = document.getElementById('lightboxStage');
