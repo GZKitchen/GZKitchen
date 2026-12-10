@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preview Full Menu Slider | Ground Zero Kitchen</title>
+  <title>Ground Zero Kitchen | Restaurant & Lounge in Legian, Bali</title>
+  <meta name="description" content="Ground Zero Kitchen at Jl. Raya Legian No.56x, Kuta, Bali. Open daily 09.00 AM – 03.30 AM. Tropical modern dining, signature Indonesian & Western dishes, steaks, and cocktails." />
+  <link id="siteFavicon" rel="icon" type="image/png" href="images/logo.png" />
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -40,25 +47,213 @@
       color: #F3F4F6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
+      max-width: 100%;
     }
+    .glass-nav {
+      background: rgba(15, 17, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0F1110; }
+    ::-webkit-scrollbar-thumb { background: #2D3330; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C88A55; }
   </style>
 </head>
 <body class="antialiased selection:bg-crimson selection:text-white">
 
   <!-- =====================================================================
-       PREVIEW SECTION: FULL MENU SLIDER (FOOD • DRINK • BREAKFAST)
+       NAVIGATION BAR
   ====================================================================== -->
-  <section id="menu" class="py-14 lg:py-24 bg-surface border-y border-white/5">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
+      <a href="#home" class="flex items-center gap-1.5 sm:gap-3 group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <img id="brandLogoImg" src="" alt="Ground Zero Kitchen Logo" class="w-full h-full object-contain scale-[1.65]" />
+          <i id="brandLogoFallbackIcon" data-lucide="flame" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-crimson"></i>
+        </div>
+        <div class="leading-none min-w-0">
+          <span class="font-serif text-[11px] min-[375px]:text-xs sm:text-base lg:text-xl font-bold tracking-tight sm:tracking-wide text-white block truncate">GROUND ZERO</span>
+          <span class="text-[8px] min-[375px]:text-[9px] lg:text-[10px] tracking-[0.12em] sm:tracking-[0.18em] lg:tracking-[0.28em] text-teak uppercase font-semibold block mt-0.5 truncate">Kitchen • Legian</span>
+        </div>
+      </a>
 
-      <!-- Header -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#about" class="hover:text-teak transition" data-i18n="nav_about">Vibe & Story</a>
+        <a href="#signatures" class="hover:text-teak transition" data-i18n="nav_signatures">Signatures</a>
+        <a href="#menu" class="hover:text-teak transition" data-i18n="nav_menu">Full Menu</a>
+        <a href="#reviews" class="hover:text-teak transition" data-i18n="nav_reviews">Reviews</a>
+        <a href="#location" class="hover:text-teak transition" data-i18n="nav_location">Location</a>
+        <a href="shisha-lounge.html" class="text-emerald-300 hover:text-teak font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_shisha">Shisha Lounge</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-1 min-[375px]:gap-1.5 sm:gap-2.5 shrink-0">
+        <a href="shisha-lounge.html"
+           class="lg:hidden px-2 py-1.5 rounded-lg bg-tropical/50 border border-emerald-500/30 text-[10px] min-[375px]:text-[11px] font-semibold text-emerald-200 hover:border-teak hover:text-teak transition flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="wind" class="w-3 h-3 text-teak hidden min-[360px]:inline"></i>
+          <span>Shisha</span>
+        </a>
+        <button id="langToggle" class="px-2 py-1.5 rounded-lg border border-white/15 text-[10px] min-[375px]:text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition whitespace-nowrap">
+          EN/ID
+        </button>
+        <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
+           class="bg-crimson hover:bg-crimsonHover text-white text-[10px] min-[375px]:text-[11px] lg:text-sm font-semibold px-2.5 sm:px-3.5 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+          <i data-lucide="calendar-check" class="w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4"></i>
+          <span class="sm:hidden" data-i18n="btn_book_short">Book</span>
+          <span class="hidden sm:inline" data-i18n="btn_book">Book Table</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+  ====================================================================== -->
+  <section id="home" class="relative min-h-[82vh] lg:min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img id="heroBgImg" src="" alt="Ground Zero Kitchen Bali" class="w-full h-full object-cover object-center lg:scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/65"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-20">
+      <div class="max-w-xl lg:max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-[11px] lg:text-xs font-semibold tracking-wide mb-5 lg:mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span data-i18n="hero_badge">OPEN DAILY • 09.00 AM – 03.00 AM</span>
+        </div>
+
+        <h1 class="font-serif text-[28px] min-[375px]:text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 lg:mb-6">
+          <span data-i18n="hero_title_1">Tropical Comfort,</span><br/>
+          <span class="text-teak italic" data-i18n="hero_title_2">Bold Flavors</span>
+          <span data-i18n="hero_title_3">in the Heart of Legian.</span>
+        </h1>
+
+        <p class="text-gray-300 text-xs min-[375px]:text-sm sm:text-base lg:text-lg leading-relaxed mb-6 lg:mb-8 max-w-lg lg:max-w-xl" data-i18n="hero_desc">
+          From sunlit morning breakfasts and lush garden lunches to late-night steaks, cocktails, and Indonesian favorites — experience dining at Jl. Raya Legian No.56x, Kuta.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:gap-4">
+          <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
+             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition shadow-xl shadow-crimson/25 flex items-center gap-2">
+            <span data-i18n="hero_cta_book">Reserve via Chope</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#menu" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-teak"></i>
+            <span data-i18n="hero_cta_menu">View Full Menu</span>
+          </a>
+          <a href="shisha-lounge.html"
+             class="bg-tropical/50 hover:bg-tropical border border-emerald-500/35 text-emerald-200 text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
+            <i data-lucide="wind" class="w-4 h-4 text-teak"></i>
+            <span data-i18n="hero_cta_shisha">Explore Shisha Lounge</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VIBE & STORY SECTION
+  ====================================================================== -->
+  <section id="about" class="py-16 lg:py-24 bg-surface border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="space-y-3 sm:space-y-4">
+            <img id="aboutDayImg" src="" alt="Tropical Daylight Seating"
+                 class="w-full h-40 sm:h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
+            <div class="p-3 sm:p-3.5 lg:p-4 rounded-2xl bg-charcoal border border-white/10">
+              <p class="text-teak font-serif text-sm sm:text-base lg:text-xl font-bold">09.00 – 03.00</p>
+              <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="about_hours_note">Breakfast, Lunch, Dinner & Late-Night Lounge</p>
+            </div>
+          </div>
+          <div class="pt-4 sm:pt-5 lg:pt-8 space-y-3 sm:space-y-4">
+            <div class="p-3 sm:p-3.5 lg:p-4 rounded-2xl bg-tropical/30 border border-emerald-500/20">
+              <p class="text-emerald-300 font-semibold text-[11px] sm:text-xs lg:text-sm flex items-center gap-1.5">
+                <i data-lucide="trees" class="w-4 h-4 shrink-0"></i>
+                <span data-i18n="about_vibe_tag">Tropical Industrial</span>
+              </p>
+              <p class="text-[11px] lg:text-xs text-gray-300 mt-1" data-i18n="about_vibe_sub">Warm teak wood, lush indoor greenery & cozy bar vibes.</p>
+            </div>
+            <img id="aboutNightImg" src="" alt="Evening Lounge & Bar"
+                 class="w-full h-40 sm:h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
+          </div>
+        </div>
+
+        <div>
+          <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="about_eyebrow">THE EXPERIENCE</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-2 lg:mt-3 mb-4 lg:mb-6" data-i18n="about_heading">
+            Where Lush Bali Greenery Meets Late-Night Energy
+          </h2>
+          <p class="text-gray-300 text-sm lg:text-base leading-relaxed mb-4 lg:mb-5" data-i18n="about_p1">
+            Tucked right on Jalan Raya Legian, Ground Zero Kitchen brings together warm handcrafted teak interiors, vibrant tropical plants, and an inviting bar atmosphere that transitions effortlessly from day to night.
+          </p>
+          <p class="text-gray-400 text-sm lg:text-base leading-relaxed mb-6 lg:mb-7" data-i18n="about_p2">
+            Whether you are stopping by for a hearty plate of Ground Zero Fried Rice, crispy Chicken Cordon Bleu, a sizzling cut of steak, or Buy 1 Get 1 cocktails with friends, every dish is crafted to share and savor.
+          </p>
+
+          <div class="mb-6 lg:mb-8">
+            <a href="shisha-lounge.html"
+               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-charcoal hover:bg-surfaceLight border border-teak/40 hover:border-teak text-white text-xs sm:text-sm font-semibold transition group">
+              <i data-lucide="wind" class="w-4 h-4 text-teak shrink-0"></i>
+              <span data-i18n="about_shisha_cta">Visit Our Shisha Lounge Page</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-teak group-hover:translate-x-1 transition-transform shrink-0"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:gap-4 pt-5 lg:pt-6 border-t border-white/10">
+            <div>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-white">18 Hrs</p>
+              <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_1">Daily Service</p>
+            </div>
+            <div>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-teak">Asian & Western</p>
+              <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_2">Curated Kitchen</p>
+            </div>
+            <div>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-crimson">Legian</p>
+              <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_3">Prime Kuta Spot</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SIGNATURE DISHES SECTION
+  ====================================================================== -->
+  <section id="signatures" class="py-16 lg:py-24 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 lg:mb-12 gap-3 lg:gap-4">
+        <div>
+          <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="sig_eyebrow">CHEF'S FAVORITES</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2" data-i18n="sig_heading">Signature Dishes</h2>
+        </div>
+        <p class="text-gray-400 text-xs sm:text-sm max-w-md" data-i18n="sig_sub">
+          Our most-loved plates straight from @groundzerokitchen. Tap any photo to inspect in full detail.
+        </p>
+      </div>
+
+      <div id="signaturesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FULL MENU SECTION (SLIDABLE CAROUSEL + ZOOM IN / ZOOM OUT MODAL)
+  ====================================================================== -->
+  <section id="menu" class="py-16 lg:py-24 bg-surface border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-7 lg:mb-10">
-        <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase">PREVIEW • SLIDABLE CATALOG</span>
-        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2 mb-2.5 lg:mb-3">
-          Full Food, Drink & Breakfast Menu
-        </h2>
-        <p class="text-gray-400 text-xs sm:text-sm lg:text-base">
-          Geser ke kiri/kanan (atau klik tab / tombol panah) untuk berpindah antar menu, lalu klik gambar untuk zoom.
+        <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="menu_eyebrow">COMPLETE CATALOG</span>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2 mb-3 lg:mb-4" data-i18n="menu_heading">Full Food & Drink Menu</h2>
+        <p class="text-gray-400 text-xs sm:text-sm lg:text-base" data-i18n="menu_desc">
+          Swipe or click tabs/arrows to browse Food, Drink, and Breakfast menus, then tap any sheet to zoom in.
         </p>
       </div>
 
@@ -72,7 +267,6 @@
              style="touch-action: pan-y;">
         </div>
 
-        <!-- Prev / Next Buttons -->
         <button id="prevMenuBtn" type="button" aria-label="Previous Menu"
                 class="hidden sm:flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-charcoal/85 hover:bg-teak text-white hover:text-charcoal border border-white/15 transition absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-10 shadow-lg">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -84,7 +278,7 @@
         </button>
       </div>
 
-      <!-- Bottom Controls: Dots + Mobile Arrows + Counter -->
+      <!-- Bottom Controls -->
       <div class="mt-5 flex items-center justify-between gap-3 px-1">
         <span id="menuCounter" class="text-xs font-semibold text-teak">1 / 3</span>
 
@@ -100,38 +294,172 @@
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
-        <span class="hidden sm:inline text-xs text-gray-400">Swipe / Arrow Keys</span>
+        <span id="menuSwipeHint" class="hidden sm:inline text-xs text-gray-400">Swipe / Arrow Keys</span>
       </div>
 
-      <p class="text-center text-[11px] lg:text-xs text-gray-500 mt-6 tracking-wide uppercase">
+      <p class="text-center text-[11px] lg:text-xs text-gray-500 mt-7 lg:mt-8 tracking-wide uppercase">
         All prices are subject to 11% Government Tax & 5% Service Charge
       </p>
     </div>
   </section>
 
   <!-- =====================================================================
-       ZOOM & FREE-PAN LIGHTBOX MODAL
+       GOOGLE MAPS REVIEWS SECTION (CURATED 5-STAR REVIEWS + MASKED NAMES)
+  ====================================================================== -->
+  <section id="reviews" class="py-16 lg:py-24 bg-charcoal border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 lg:mb-12 gap-4">
+        <div>
+          <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="rev_eyebrow">GUEST FEEDBACK</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2" data-i18n="rev_heading">5-Star Google Maps Reviews</h2>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceLight border border-white/15 hover:border-teak text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition self-start md:self-auto">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400 shrink-0"></i>
+          <span data-i18n="rev_cta">Open All Reviews on Google Maps</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-teak shrink-0"></i>
+        </a>
+      </div>
+
+      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6"></div>
+
+      <p class="text-xs text-gray-500 mt-6" data-i18n="rev_note">
+        Reviewer names are partially masked for privacy while keeping verified 5-star guest ratings intact.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHOPE RESERVATION & LOCATION SECTION
+  ====================================================================== -->
+  <section id="location" class="py-16 lg:py-24 bg-surface border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+        <div class="lg:col-span-5 bg-charcoal rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/15 border border-crimson/30 text-crimson text-[11px] font-bold uppercase tracking-wider mb-5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+              <span data-i18n="res_badge">Instant Table Confirmation</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3 lg:mb-4" data-i18n="res_title">
+              Reserve Your Table
+            </h2>
+            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 lg:mb-8" data-i18n="res_desc">
+              Planning a group dinner, date night, or late-night drinks in Legian? Secure your spot instantly through our official Chope booking partner.
+            </p>
+
+            <div class="space-y-3.5 lg:space-y-4 mb-6 lg:mb-8 text-xs sm:text-sm">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 sm:w-5 sm:h-5 text-teak shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-semibold text-white">Jl. Raya Legian No.56x</p>
+                  <p class="text-gray-400">Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5 text-teak shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-semibold text-white" data-i18n="res_hours_title">Open Every Day</p>
+                  <p class="text-gray-400">09.00 AM – 03.00 AM (WITA)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="instagram" class="w-4 h-4 sm:w-5 sm:h-5 text-teak shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-semibold text-white">@groundzerokitchen</p>
+                  <a href="https://www.instagram.com/groundzerokitchen/" target="_blank" rel="noopener noreferrer" class="text-teak hover:underline text-xs">
+                    instagram.com/groundzerokitchen
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
+               class="w-full bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-bold py-3.5 lg:py-4 px-5 sm:px-6 rounded-xl lg:rounded-2xl transition shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 text-center">
+              <span data-i18n="res_cta">Book Now on Chope</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
+               target="_blank" rel="noopener noreferrer"
+               class="w-full bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold py-3 px-4 sm:px-5 rounded-xl transition flex items-center justify-center gap-2 text-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teak shrink-0"></i>
+              <span data-i18n="res_gmaps">Pin & Reviews on Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 min-h-[260px] lg:min-h-[380px] bg-charcoal relative">
+          <iframe
+            title="Ground Zero Kitchen Location Map"
+            src="https://www.google.com/maps?q=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali&hl=en&z=18&output=embed"
+            class="w-full h-full min-h-[260px] lg:min-h-[380px] border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-500"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-charcoal border-t border-white/10 py-8 lg:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 lg:gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <i data-lucide="flame" class="w-4 h-4 text-crimson shrink-0"></i>
+        <span class="font-semibold text-white">GROUND ZERO KITCHEN</span>
+        <span>• Legian, Kuta, Bali</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5 lg:gap-6">
+        <a href="shisha-lounge.html" class="text-emerald-300 hover:text-teak font-semibold transition">Shisha Lounge</a>
+        <a href="https://www.instagram.com/groundzerokitchen/" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Instagram</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
+           target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Google Maps</a>
+        <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Chope Reservation</a>
+        <span>© <span id="yearNow"></span> Ground Zero Kitchen</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       UNIVERSAL ZOOM & FREE-PAN VIEWER (NO ACCIDENTAL CLOSE ON DRAG/CLICK)
   ====================================================================== -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col select-none">
     <div class="flex flex-wrap items-center justify-between px-3.5 sm:px-6 py-3 border-b border-white/10 bg-charcoal/95 gap-2 shrink-0">
       <div class="min-w-0">
         <h3 id="lightboxTitle" class="text-white font-semibold text-xs sm:text-base truncate">Menu Viewer</h3>
-        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Drag bebas untuk geser • Tombol atau scroll untuk zoom • Klik X untuk tutup</p>
+        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Drag bebas kiri/kanan/atas/bawah • Tombol atau scroll untuk zoom • Klik X untuk tutup</p>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="zoomOutBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+        <button id="zoomOutBtn" type="button" title="Zoom Out"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
           <i data-lucide="zoom-out" class="w-4 h-4 text-teak"></i>
           <span class="hidden sm:inline">Zoom Out</span>
         </button>
-        <button id="zoomResetBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-teak text-xs font-bold min-w-[52px] text-center transition">
+
+        <button id="zoomResetBtn" type="button" title="Reset Zoom"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-teak text-xs font-bold min-w-[52px] text-center transition">
           100%
         </button>
-        <button id="zoomInBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
+
+        <button id="zoomInBtn" type="button" title="Zoom In"
+                class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
           <i data-lucide="zoom-in" class="w-4 h-4 text-teak"></i>
           <span class="hidden sm:inline">Zoom In</span>
         </button>
-        <button id="lightboxCloseBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-crimson/25 hover:bg-crimson text-white transition ml-1">
+
+        <button id="lightboxCloseBtn" type="button" aria-label="Close"
+                class="p-2 rounded-xl bg-crimson/25 hover:bg-crimson text-white transition ml-1">
           <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
@@ -139,143 +467,443 @@
 
     <div id="lightboxViewport" class="flex-1 overflow-auto relative bg-black/90">
       <div id="lightboxStage" class="relative flex items-center justify-center mx-auto my-auto">
-        <img id="lightboxImg" src="" alt="Menu Preview" class="block object-contain rounded-lg shadow-2xl pointer-events-none" />
+        <img id="lightboxImg" src="" alt="Menu Preview"
+             class="block object-contain rounded-lg shadow-2xl pointer-events-none" />
       </div>
     </div>
   </div>
 
+  <!-- =====================================================================
+       SITE ASSETS & CURATED REVIEWS CONFIGURATION
+  ====================================================================== -->
   <script>
-    // Tambah/ubah sheet menu cukup di array ini (bisa ditambah kolom/sheet ke-4, ke-5, dst.)
-    const MENU_SLIDES = [
+    const GMAPS_PLACE_URL = 'https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali';
+
+    function maskReviewerName(rawName) {
+      const parts = String(rawName || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'G***';
+      return parts
+        .map((word) => {
+          if (word.length <= 1) return `${word}***`;
+          return `${word[0]}***`;
+        })
+        .join(' ');
+    }
+
+    const FEATURED_REVIEWS = [
       {
-        id: 'food-menu',
-        tabLabel: 'Food Menu',
-        badge: 'FOOD MENU',
-        title: 'Food Menu — Small Bites, Mains, Steak & Local Delicacy',
-        subtitle: 'Klik gambar untuk memperbesar daftar makanan & hidangan utama.',
-        src: 'images/menu-food.jpg',
-        fallback: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1400&q=80'
+        author: 'Valentina La Rosa',
+        rating: 5,
+        timeEn: 'a week ago',
+        timeId: 'seminggu lalu',
+        quote: 'Incredibly tasty food! Nice staff and relaxing ambiance. Wonderful experience at Ground Zero Kitchen. Such a pity we discovered this place on our last day in Bali. Highly recommended.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
       },
       {
-        id: 'drink-menu',
-        tabLabel: 'Drink Menu',
-        badge: 'DRINK MENU',
-        title: 'Drink Menu — Juices, Coffee, Beers & Cocktails',
-        subtitle: 'Klik gambar untuk memperbesar daftar minuman & koktail.',
-        src: 'images/menu-drinks.jpg',
-        fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80'
+        author: 'Febi Ani',
+        rating: 5,
+        timeEn: '3 weeks ago',
+        timeId: '3 minggu lalu',
+        quote: 'Pelayanannya bintang 5 bgt pokoknya. Td aku takeaway aja dibantu ngiket pizzanya dimotor karna jauh bgtttt. Staffnya pokoknya amazinggg. Rasa pizzanya juga enak enak bgttttt 😍😍',
+        subScores: 'Makanan: 5 • Layanan: 5 • Suasana: 5'
       },
       {
-        id: 'breakfast-menu',
-        tabLabel: 'Breakfast Menu',
-        badge: 'BREAKFAST MENU',
-        title: 'Breakfast Menu — Morning Plates & Start-of-Day Specials',
-        subtitle: 'Klik gambar untuk memperbesar menu sarapan pagi (mulai 09.00 AM).',
-        src: 'images/menu-breakfast.jpg',
-        fallback: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80'
+        author: 'Vojtěch Uher',
+        rating: 5,
+        timeEn: 'a month ago',
+        timeId: 'sebulan lalu',
+        quote: 'Our favorite place to eat in Kuta. The quality of food is very high, staff is friendly and live music is a nice touch.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
+      },
+      {
+        author: 'Sammy Gokce',
+        rating: 5,
+        timeEn: 'a month ago',
+        timeId: 'sebulan lalu',
+        quote: 'Shisha is very good. They are very attentive. Dini was amazing with me and to what i have seen with all the customer. The service is out of this world. Nice place to dine out and party afterwards. Amazing drinks. Try the caipiroska. You wont regret it.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
       }
     ];
 
+    const SITE_ASSETS = {
+      logo: {
+        src: 'images/logo.png',
+        favicon: 'images/logo.png'
+      },
+      heroBg: {
+        src: 'images/hero.jpg',
+        fallback: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80'
+      },
+      aboutDay: {
+        src: 'images/interior-day.jpg',
+        fallback: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80'
+      },
+      aboutNight: {
+        src: 'images/interior-night.jpg',
+        fallback: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=900&q=80'
+      },
+      signatures: [
+        {
+          src: 'images/mie-goreng.jpg',
+          fallback: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80',
+          title: 'Signature Mie Goreng',
+          badge: 'Local Favorite',
+          descEn: 'Wok-fried Javanese noodles topped with sunny-side-up egg, crispy shallots, house pickles & crackers.',
+          descId: 'Mie goreng khas berbumbu gurih dengan telur mata sapi, bawang goreng renyah, acar & kerupuk.'
+        },
+        {
+          src: 'images/nasi-goreng.jpg',
+          fallback: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+          title: 'Ground Zero Fried Rice',
+          badge: 'Must Try',
+          descEn: 'Our authentic aromatic fried rice served with crispy battered prawn, fried egg, acar & crackers.',
+          descId: 'Nasi goreng autentik khas Ground Zero lengkap dengan udang goreng tepung, telur mata sapi, acar & kerupuk.'
+        },
+        {
+          src: 'images/cordon-bleu.jpg',
+          fallback: 'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&w=800&q=80',
+          title: 'Chicken Cordon Bleu',
+          badge: 'Best Seller',
+          descEn: 'Golden breaded chicken breast stuffed with smoked beef & melted cheddar, served with fries & gravy.',
+          descId: 'Dada ayam krispi isi smoked beef & keju leleh, disajikan dengan kentang goreng, sayuran & saus gravy.'
+        },
+        {
+          src: 'images/parmigiana.jpg',
+          fallback: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+          title: 'Chicken Parmigiana',
+          badge: 'Crowd Pleaser',
+          descEn: 'Crispy chicken schnitzel layered with rich tomato concasse, torched mozzarella, fries & fresh salad.',
+          descId: 'Chicken schnitzel renyah berbalut saus tomat kaya rasa, lelehan keju mozzarella, kentang goreng & salad.'
+        },
+        {
+          src: 'images/tuna.jpg',
+          fallback: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+          title: 'Black Pepper Crushed Tuna',
+          badge: 'Light Bite',
+          descEn: 'Medium-rare pepper-crusted fresh tuna paired with tropical mango salsa & balsamic reduction.',
+          descId: 'Tuna segar panggang medium-rare berbalut lada hitam dengan salsa mangga segar & saus balsamic.'
+        },
+        {
+          src: 'images/wings-feast.jpg',
+          fallback: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80',
+          title: 'BBQ Chicken Wings & Sharing',
+          badge: 'Great with Drinks',
+          descEn: 'Glazed BBQ wings, garlic bread pasta & table favorites made for sharing over evening drinks.',
+          descId: 'Sayap ayam saus BBQ, pasta, dan aneka hidangan sharing yang pas menemani santai malam.'
+        }
+      ],
+      menuSlides: [
+        {
+          id: 'food-menu',
+          tabEn: 'Food Menu',
+          tabId: 'Menu Makanan',
+          badgeEn: 'FOOD MENU',
+          badgeId: 'MENU MAKANAN',
+          titleEn: 'Food Menu — Small Bites, Mains, Steak & Local Delicacy',
+          titleId: 'Menu Makanan — Small Bites, Mains, Steak & Local Delicacy',
+          descEn: 'Tap image to zoom in on small bites, main courses, steaks, and local favorites.',
+          descId: 'Klik gambar untuk memperbesar daftar makanan, steak, dan hidangan khas.',
+          src: 'images/menu-food.jpg',
+          fallback: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1400&q=80'
+        },
+        {
+          id: 'drink-menu',
+          tabEn: 'Drink Menu',
+          tabId: 'Menu Minuman',
+          badgeEn: 'DRINK MENU',
+          badgeId: 'MENU MINUMAN',
+          titleEn: 'Drink Menu — Juices, Coffee, Beers & Buy 1 Get 1 Cocktails',
+          titleId: 'Menu Minuman — Jus, Kopi, Bir & Promo Buy 1 Get 1 Cocktail',
+          descEn: 'Tap image to zoom in on juices, coffee, beers, and cocktail selections.',
+          descId: 'Klik gambar untuk memperbesar daftar jus, kopi, bir, dan koktail.',
+          src: 'images/menu-drinks.jpg',
+          fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80'
+        },
+        {
+          id: 'breakfast-menu',
+          tabEn: 'Breakfast Menu',
+          tabId: 'Menu Sarapan',
+          badgeEn: 'BREAKFAST MENU',
+          badgeId: 'MENU SARAPAN',
+          titleEn: 'Breakfast Menu — Morning Plates & Start-of-Day Specials',
+          titleId: 'Menu Sarapan — Hidangan Pagi & Pilihan Pembuka Hari',
+          descEn: 'Tap image to zoom in on morning breakfast choices starting from 09.00 AM.',
+          descId: 'Klik gambar untuk memperbesar pilihan menu sarapan mulai jam 09.00 pagi.',
+          src: 'images/menu-breakfast.jpg',
+          fallback: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80'
+        }
+      ]
+    };
+
+    const I18N = {
+      en: {
+        nav_about: 'Vibe & Story',
+        nav_signatures: 'Signatures',
+        nav_menu: 'Full Menu',
+        nav_reviews: 'Reviews',
+        nav_location: 'Location',
+        nav_shisha: 'Shisha Lounge',
+        btn_book: 'Book Table',
+        btn_book_short: 'Book',
+        hero_badge: 'OPEN DAILY • 09.00 AM – 03.00 AM',
+        hero_title_1: 'Tropical Comfort,',
+        hero_title_2: 'Bold Flavors',
+        hero_title_3: 'in the Heart of Legian.',
+        hero_desc: 'From sunlit morning breakfasts and lush garden lunches to late-night steaks, cocktails, and Indonesian favorites — experience dining at Jl. Raya Legian No.56x, Kuta.',
+        hero_cta_book: 'Reserve via Chope',
+        hero_cta_menu: 'View Full Menu',
+        hero_cta_shisha: 'Explore Shisha Lounge',
+        about_hours_note: 'Breakfast, Lunch, Dinner & Late-Night Lounge',
+        about_vibe_tag: 'Tropical Industrial',
+        about_vibe_sub: 'Warm teak wood, lush indoor greenery & cozy bar vibes.',
+        about_eyebrow: 'THE EXPERIENCE',
+        about_heading: 'Where Lush Bali Greenery Meets Late-Night Energy',
+        about_p1: 'Tucked right on Jalan Raya Legian, Ground Zero Kitchen brings together warm handcrafted teak interiors, vibrant tropical plants, and an inviting bar atmosphere that transitions effortlessly from day to night.',
+        about_p2: 'Whether you are stopping by for a hearty plate of Ground Zero Fried Rice, crispy Chicken Cordon Bleu, a sizzling cut of steak, or Buy 1 Get 1 cocktails with friends, every dish is crafted to share and savor.',
+        about_shisha_cta: 'Visit Our Shisha Lounge Page',
+        stat_1: 'Daily Service',
+        stat_2: 'Curated Kitchen',
+        stat_3: 'Prime Kuta Spot',
+        sig_eyebrow: "CHEF'S FAVORITES",
+        sig_heading: 'Signature Dishes',
+        sig_sub: 'Our most-loved plates straight from @groundzerokitchen. Tap any photo to inspect in full detail.',
+        menu_eyebrow: 'COMPLETE CATALOG',
+        menu_heading: 'Full Food & Drink Menu',
+        menu_desc: 'Swipe or click tabs/arrows to browse Food, Drink, and Breakfast menus, then tap any sheet to zoom in.',
+        zoom_hint: 'Click to Open & Zoom',
+        swipe_hint: 'Swipe / Arrow Keys',
+        rev_eyebrow: 'GUEST FEEDBACK',
+        rev_heading: '5-Star Google Maps Reviews',
+        rev_cta: 'Open All Reviews on Google Maps',
+        rev_note: 'Reviewer names are partially masked for privacy while keeping verified 5-star guest ratings intact.',
+        res_badge: 'Instant Table Confirmation',
+        res_title: 'Reserve Your Table',
+        res_desc: 'Planning a group dinner, date night, or late-night drinks in Legian? Secure your spot instantly through our official Chope booking partner.',
+        res_hours_title: 'Open Every Day',
+        res_cta: 'Book Now on Chope',
+        res_gmaps: 'Pin & Reviews on Google Maps'
+      },
+      id: {
+        nav_about: 'Suasana',
+        nav_signatures: 'Menu Andalan',
+        nav_menu: 'Daftar Menu',
+        nav_reviews: 'Review',
+        nav_location: 'Lokasi',
+        nav_shisha: 'Shisha Lounge',
+        btn_book: 'Reservasi',
+        btn_book_short: 'Booking',
+        hero_badge: 'BUKA SETIAP HARI • 09.00 – 03.00 WITA',
+        hero_title_1: 'Nuansa Tropis,',
+        hero_title_2: 'Cita Rasa Berani',
+        hero_title_3: 'di Jantung Legian.',
+        hero_desc: 'Mulai dari sarapan santai, makan siang bernuansa taman tropis, hingga steak, koktail, dan hidangan khas Nusantara sampai dini hari di Jl. Raya Legian No.56x, Kuta.',
+        hero_cta_book: 'Reservasi via Chope',
+        hero_cta_menu: 'Lihat Full Menu',
+        hero_cta_shisha: 'Jelajahi Shisha Lounge',
+        about_hours_note: 'Sarapan, Makan Siang, Makan Malam & Lounge',
+        about_vibe_tag: 'Tropical Industrial',
+        about_vibe_sub: 'Interior kayu hangat, tanaman hijau rindang & suasana bar cozy.',
+        about_eyebrow: 'SUASANA KAMI',
+        about_heading: 'Perpaduan Sejuknya Taman Tropis & Hangatnya Malam Legian',
+        about_p1: 'Berlokasi strategis di Jalan Raya Legian, Ground Zero Kitchen memadukan furnitur kayu jati hangat, tanaman tropis yang rimbun, serta atmosfer bar yang nyaman dari pagi hingga dini hari.',
+        about_p2: 'Baik untuk menikmati seporsi Ground Zero Fried Rice, Chicken Cordon Bleu yang renyah, potongan steak pilihan, maupun promo Buy 1 Get 1 koktail bersama teman, semua disajikan sepenuh hati.',
+        about_shisha_cta: 'Kunjungi Halaman Shisha Lounge',
+        stat_1: 'Buka Setiap Hari',
+        stat_2: 'Sajian Lengkap',
+        stat_3: 'Lokasi Strategis',
+        sig_eyebrow: 'PILIHAN FAVORIT',
+        sig_heading: 'Menu Andalan',
+        sig_sub: 'Hidangan paling favorit dari @groundzerokitchen. Klik foto untuk melihat detail lebih besar.',
+        menu_eyebrow: 'KATALOG LENGKAP',
+        menu_heading: 'Full Menu Makanan & Minuman',
+        menu_desc: 'Geser atau klik tab/panah untuk berpindah antara Menu Makanan, Minuman, dan Sarapan, lalu klik gambar untuk zoom.',
+        zoom_hint: 'Klik untuk Buka & Zoom',
+        swipe_hint: 'Geser / Tombol Panah',
+        rev_eyebrow: 'ULASAN PENGUNJUNG',
+        rev_heading: 'Review Bintang 5 Google Maps',
+        rev_cta: 'Buka Semua Review di Google Maps',
+        rev_note: 'Nama pengulas disamarkan sebagian demi menjaga privasi namun rating bintang 5 tetap ditampilkan.',
+        res_badge: 'Konfirmasi Meja Instan',
+        res_title: 'Reservasi Meja Anda',
+        res_desc: 'Berencana makan malam bersama keluarga, pasangan, atau bersantai malam di Legian? Amankan meja Anda langsung lewat mitra resmi Chope kami.',
+        res_hours_title: 'Buka Setiap Hari',
+        res_cta: 'Booking Sekarang via Chope',
+        res_gmaps: 'Titik Lokasi & Review Google Maps'
+      }
+    };
+
+    let currentLang = 'en';
     let activeSlideIndex = 0;
+    let zoomScale = 1;
+    let fitWidth = 0;
+    let fitHeight = 0;
+    const MIN_ZOOM = 0.75;
+    const MAX_ZOOM = 4;
+    const ZOOM_STEP = 0.25;
+
+    function setImgWithFallback(imgEl, assetObj) {
+      imgEl.src = assetObj.src;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = assetObj.fallback;
+      };
+    }
+
+    function initStaticImages() {
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoFallbackIcon = document.getElementById('brandLogoFallbackIcon');
+      const faviconEl = document.getElementById('siteFavicon');
+
+      if (SITE_ASSETS.logo && SITE_ASSETS.logo.src) {
+        logoImg.src = SITE_ASSETS.logo.src;
+        if (faviconEl && SITE_ASSETS.logo.favicon) {
+          faviconEl.href = SITE_ASSETS.logo.favicon;
+        }
+        logoImg.onerror = function () {
+          this.classList.add('hidden');
+          logoFallbackIcon.classList.remove('hidden');
+        };
+      } else {
+        logoImg.classList.add('hidden');
+        logoFallbackIcon.classList.remove('hidden');
+      }
+
+      setImgWithFallback(document.getElementById('heroBgImg'), SITE_ASSETS.heroBg);
+      setImgWithFallback(document.getElementById('aboutDayImg'), SITE_ASSETS.aboutDay);
+      setImgWithFallback(document.getElementById('aboutNightImg'), SITE_ASSETS.aboutNight);
+    }
+
+    function renderSignatures() {
+      const grid = document.getElementById('signaturesGrid');
+      grid.innerHTML = '';
+      SITE_ASSETS.signatures.forEach((item) => {
+        const desc = currentLang === 'en' ? item.descEn : item.descId;
+        const card = document.createElement('div');
+        card.className = 'group bg-surface rounded-2xl overflow-hidden border border-white/10 hover:border-teak/50 transition duration-300 flex flex-col cursor-pointer';
+        card.innerHTML = `
+          <div class="relative h-48 max-h-[210px] lg:max-h-none lg:h-64 overflow-hidden bg-charcoal">
+            <img src="${item.src}" onerror="this.onerror=null;this.src='${item.fallback}'" alt="${item.title}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/85 backdrop-blur-md border border-white/10 text-[10px] lg:text-[11px] font-bold text-teak uppercase tracking-wider">
+              ${item.badge}
+            </span>
+          </div>
+          <div class="p-4 lg:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg lg:text-xl font-bold text-white group-hover:text-teak transition">${item.title}</h3>
+              <p class="text-gray-400 text-xs lg:text-sm mt-1.5 lg:mt-2 leading-relaxed">${desc}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          openLightbox(item.src, item.title, desc, item.fallback);
+        });
+        grid.appendChild(card);
+      });
+    }
+
     const menuTrack = document.getElementById('menuTrack');
     const menuTabs = document.getElementById('menuTabs');
     const menuDots = document.getElementById('menuDots');
     const menuCounter = document.getElementById('menuCounter');
+    const menuSwipeHint = document.getElementById('menuSwipeHint');
 
-    function buildMenuSlider() {
+    function renderMenuSlider() {
       menuTrack.innerHTML = '';
       menuTabs.innerHTML = '';
       menuDots.innerHTML = '';
 
-      MENU_SLIDES.forEach((slide, idx) => {
-        // Tab button
+      const slides = SITE_ASSETS.menuSlides;
+      if (activeSlideIndex >= slides.length) activeSlideIndex = 0;
+
+      slides.forEach((slide, idx) => {
+        const tabLabel = currentLang === 'en' ? slide.tabEn : slide.tabId;
+        const badge = currentLang === 'en' ? slide.badgeEn : slide.badgeId;
+        const title = currentLang === 'en' ? slide.titleEn : slide.titleId;
+        const desc = currentLang === 'en' ? slide.descEn : slide.descId;
+        const zoomLabel = I18N[currentLang].zoom_hint;
+
         const tabBtn = document.createElement('button');
         tabBtn.type = 'button';
-        tabBtn.dataset.index = idx;
         tabBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer';
-        tabBtn.textContent = slide.tabLabel;
+        tabBtn.textContent = tabLabel;
         tabBtn.addEventListener('click', () => goToSlide(idx));
         menuTabs.appendChild(tabBtn);
 
-        // Dot button
         const dotBtn = document.createElement('button');
         dotBtn.type = 'button';
-        dotBtn.ariaLabel = `Go to ${slide.tabLabel}`;
+        dotBtn.ariaLabel = `Go to ${tabLabel}`;
         dotBtn.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer';
         dotBtn.addEventListener('click', () => goToSlide(idx));
         menuDots.appendChild(dotBtn);
 
-        // Slide item
         const slideEl = document.createElement('div');
         slideEl.className = 'w-full shrink-0 flex flex-col';
         slideEl.innerHTML = `
-          <div class="relative aspect-[16/10] sm:aspect-[16/9] max-h-[380px] sm:max-h-[500px] w-full overflow-hidden bg-black group cursor-pointer">
-            <img src="${slide.src}" onerror="this.onerror=null;this.src='${slide.fallback}'" alt="${slide.title}"
+          <div class="relative aspect-[16/10] sm:aspect-[16/9] max-h-[360px] sm:max-h-[500px] w-full overflow-hidden bg-black group cursor-pointer">
+            <img src="${slide.src}" onerror="this.onerror=null;this.src='${slide.fallback}'" alt="${title}"
                  draggable="false"
                  class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
 
             <span class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-crimson text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow-md pointer-events-none">
-              ${slide.badge}
+              ${badge}
             </span>
 
             <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition pointer-events-none">
               <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-              <span>Click to Open & Zoom</span>
+              <span>${zoomLabel}</span>
             </div>
           </div>
 
           <div class="p-4 sm:p-6 bg-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/10">
             <div>
-              <h3 class="font-serif text-base sm:text-xl font-bold text-white">${slide.title}</h3>
-              <p class="text-xs sm:text-sm text-gray-400 mt-1">${slide.subtitle}</p>
+              <h3 class="font-serif text-base sm:text-xl font-bold text-white">${title}</h3>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">${desc}</p>
             </div>
           </div>
         `;
 
-        // Buka modal zoom hanya kalau bukan drag geser
         let downX = 0, downY = 0;
-        slideEl.querySelector('.relative').addEventListener('pointerdown', (e) => {
+        const imgBox = slideEl.querySelector('.relative');
+        imgBox.addEventListener('pointerdown', (e) => {
           downX = e.clientX;
           downY = e.clientY;
         });
-        slideEl.querySelector('.relative').addEventListener('click', (e) => {
-          const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
-          if (moved < 8) {
-            openLightbox(slide.src, slide.title, slide.subtitle, slide.fallback);
+        imgBox.addEventListener('click', (e) => {
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 8) {
+            openLightbox(slide.src, title, desc, slide.fallback);
           }
         });
 
         menuTrack.appendChild(slideEl);
       });
 
+      if (menuSwipeHint) menuSwipeHint.textContent = I18N[currentLang].swipe_hint;
       lucide.createIcons();
       updateSliderUI();
     }
 
     function updateSliderUI() {
+      const total = SITE_ASSETS.menuSlides.length;
       menuTrack.style.transform = `translateX(-${activeSlideIndex * 100}%)`;
-      menuCounter.textContent = `${activeSlideIndex + 1} / ${MENU_SLIDES.length}`;
+      menuCounter.textContent = `${activeSlideIndex + 1} / ${total}`;
 
       Array.from(menuTabs.children).forEach((btn, idx) => {
-        if (idx === activeSlideIndex) {
-          btn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-teak bg-teak text-charcoal transition cursor-pointer';
-        } else {
-          btn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-white/15 bg-charcoal text-gray-300 hover:border-teak hover:text-teak transition cursor-pointer';
-        }
+        btn.className = idx === activeSlideIndex
+          ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-teak bg-teak text-charcoal transition cursor-pointer'
+          : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-white/15 bg-charcoal text-gray-300 hover:border-teak hover:text-teak transition cursor-pointer';
       });
 
       Array.from(menuDots.children).forEach((dot, idx) => {
-        if (idx === activeSlideIndex) {
-          dot.className = 'w-7 h-2.5 rounded-full bg-teak transition-all duration-300 cursor-pointer';
-        } else {
-          dot.className = 'w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/45 transition-all duration-300 cursor-pointer';
-        }
+        dot.className = idx === activeSlideIndex
+          ? 'w-7 h-2.5 rounded-full bg-teak transition-all duration-300 cursor-pointer'
+          : 'w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/45 transition-all duration-300 cursor-pointer';
       });
     }
 
     function goToSlide(index) {
-      const total = MENU_SLIDES.length;
+      const total = SITE_ASSETS.menuSlides.length;
       activeSlideIndex = ((index % total) + total) % total;
       updateSliderUI();
     }
@@ -285,7 +913,6 @@
     document.getElementById('mobilePrevBtn').addEventListener('click', () => goToSlide(activeSlideIndex - 1));
     document.getElementById('mobileNextBtn').addEventListener('click', () => goToSlide(activeSlideIndex + 1));
 
-    // Swipe gesture di HP / pointer drag
     let swipeStartX = 0;
     let isSwiping = false;
 
@@ -308,7 +935,40 @@
       isSwiping = false;
     });
 
-    // Lightbox Zoom & Pan
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      grid.innerHTML = '';
+
+      FEATURED_REVIEWS.forEach((rev) => {
+        const starsCount = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+        const starsHtml = Array.from({ length: starsCount })
+          .map(() => `<i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>`)
+          .join('');
+        const timeText = currentLang === 'en' ? rev.timeEn : rev.timeId;
+        const maskedName = maskReviewerName(rev.author);
+
+        const card = document.createElement('article');
+        card.className = 'bg-surface rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1">${starsHtml}</div>
+              <span class="text-[11px] text-gray-400">${timeText}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">"${rev.quote}"</p>
+            ${rev.subScores ? `<p class="text-[11px] text-teak/90 mt-3 font-medium">${rev.subScores}</p>` : ''}
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white tracking-wide">${maskedName}</span>
+            <a href="${GMAPS_PLACE_URL}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-teak hover:underline">Google Maps</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxStage = document.getElementById('lightboxStage');
@@ -317,38 +977,55 @@
     const lightboxViewport = document.getElementById('lightboxViewport');
     const zoomResetBtn = document.getElementById('zoomResetBtn');
 
-    let zoomScale = 1;
-    let fitWidth = 0;
-    let fitHeight = 0;
-    const MIN_ZOOM = 0.75;
-    const MAX_ZOOM = 4;
-    const ZOOM_STEP = 0.25;
-
     function computeFitDimensions() {
       const vpW = Math.max(240, lightboxViewport.clientWidth - 24);
       const vpH = Math.max(240, lightboxViewport.clientHeight - 24);
       const natW = lightboxImg.naturalWidth || 1200;
       const natH = lightboxImg.naturalHeight || 900;
       const ratio = Math.min(vpW / natW, vpH / natH, 1);
+
       fitWidth = Math.max(180, Math.round(natW * ratio));
       fitHeight = Math.max(140, Math.round(natH * ratio));
     }
 
-    function applyZoom() {
+    function applyZoom(anchorCenter = false) {
       if (!fitWidth || !fitHeight) computeFitDimensions();
+
+      const prevScrollW = lightboxViewport.scrollWidth;
+      const prevScrollH = lightboxViewport.scrollHeight;
+      const prevCenterX = (lightboxViewport.scrollLeft + lightboxViewport.clientWidth / 2) / Math.max(1, prevScrollW);
+      const prevCenterY = (lightboxViewport.scrollTop + lightboxViewport.clientHeight / 2) / Math.max(1, prevScrollH);
+
       const targetW = Math.round(fitWidth * zoomScale);
       const targetH = Math.round(fitHeight * zoomScale);
       const pad = 24;
-      lightboxStage.style.width = `${Math.max(lightboxViewport.clientWidth, targetW + pad * 2)}px`;
-      lightboxStage.style.height = `${Math.max(lightboxViewport.clientHeight, targetH + pad * 2)}px`;
+
+      const stageW = Math.max(lightboxViewport.clientWidth, targetW + pad * 2);
+      const stageH = Math.max(lightboxViewport.clientHeight, targetH + pad * 2);
+
+      lightboxStage.style.width = `${stageW}px`;
+      lightboxStage.style.height = `${stageH}px`;
       lightboxImg.style.width = `${targetW}px`;
       lightboxImg.style.height = `${targetH}px`;
+
+      lightboxStage.style.touchAction = zoomScale > 1 ? 'none' : 'pan-x pan-y pinch-zoom';
+      lightboxViewport.classList.toggle('cursor-grab', zoomScale > 1);
+
       zoomResetBtn.textContent = `${Math.round(zoomScale * 100)}%`;
+
+      if (anchorCenter) {
+        requestAnimationFrame(() => {
+          const newScrollW = lightboxViewport.scrollWidth;
+          const newScrollH = lightboxViewport.scrollHeight;
+          lightboxViewport.scrollLeft = Math.max(0, prevCenterX * newScrollW - lightboxViewport.clientWidth / 2);
+          lightboxViewport.scrollTop = Math.max(0, prevCenterY * newScrollH - lightboxViewport.clientHeight / 2);
+        });
+      }
     }
 
-    function setZoomLevel(nextScale) {
+    function setZoomLevel(nextScale, anchorCenter = true) {
       zoomScale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, +nextScale.toFixed(2)));
-      applyZoom();
+      applyZoom(anchorCenter);
     }
 
     function openLightbox(src, title, subtitle, fallbackSrc = '') {
@@ -364,7 +1041,7 @@
       lightboxImg.onerror = null;
       lightboxImg.onload = function () {
         computeFitDimensions();
-        applyZoom();
+        applyZoom(false);
         lightboxViewport.scrollLeft = Math.max(0, (lightboxViewport.scrollWidth - lightboxViewport.clientWidth) / 2);
         lightboxViewport.scrollTop = Math.max(0, (lightboxViewport.scrollHeight - lightboxViewport.clientHeight) / 2);
       };
@@ -375,9 +1052,10 @@
           this.src = fallbackSrc;
         };
       }
+
       requestAnimationFrame(() => {
         computeFitDimensions();
-        applyZoom();
+        applyZoom(false);
       });
     }
 
@@ -386,32 +1064,85 @@
       document.body.style.overflow = '';
     }
 
-    document.getElementById('zoomInBtn').addEventListener('click', () => setZoomLevel(zoomScale + ZOOM_STEP));
-    document.getElementById('zoomOutBtn').addEventListener('click', () => setZoomLevel(zoomScale - ZOOM_STEP));
-    zoomResetBtn.addEventListener('click', () => setZoomLevel(1));
-    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      setZoomLevel(zoomScale + ZOOM_STEP, true);
+    });
+
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      setZoomLevel(zoomScale - ZOOM_STEP, true);
+    });
+
+    zoomResetBtn.addEventListener('click', () => {
+      setZoomLevel(1, false);
+      lightboxViewport.scrollLeft = Math.max(0, (lightboxViewport.scrollWidth - lightboxViewport.clientWidth) / 2);
+      lightboxViewport.scrollTop = Math.max(0, (lightboxViewport.scrollHeight - lightboxViewport.clientHeight) / 2);
+    });
 
     lightboxViewport.addEventListener('wheel', (e) => {
       e.preventDefault();
-      setZoomLevel(zoomScale + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+      const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+      setZoomLevel(zoomScale + delta, true);
     }, { passive: false });
 
-    let dragActive = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+    let isMouseDragging = false;
+    let mouseStartX = 0, mouseStartY = 0, mouseScrollLeft = 0, mouseScrollTop = 0;
+
     lightboxViewport.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
-      dragActive = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      scrollL = lightboxViewport.scrollLeft;
-      scrollT = lightboxViewport.scrollTop;
+      isMouseDragging = true;
+      mouseStartX = e.clientX;
+      mouseStartY = e.clientY;
+      mouseScrollLeft = lightboxViewport.scrollLeft;
+      mouseScrollTop = lightboxViewport.scrollTop;
+      lightboxViewport.classList.add('cursor-grabbing');
     });
-    window.addEventListener('mousemove', (e) => {
-      if (!dragActive) return;
-      lightboxViewport.scrollLeft = scrollL - (e.clientX - startX);
-      lightboxViewport.scrollTop = scrollT - (e.clientY - startY);
-    });
-    window.addEventListener('mouseup', () => { dragActive = false; });
 
+    window.addEventListener('mousemove', (e) => {
+      if (!isMouseDragging) return;
+      const dx = e.clientX - mouseStartX;
+      const dy = e.clientY - mouseStartY;
+      lightboxViewport.scrollLeft = mouseScrollLeft - dx;
+      lightboxViewport.scrollTop = mouseScrollTop - dy;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isMouseDragging = false;
+      lightboxViewport.classList.remove('cursor-grabbing');
+    });
+
+    let isTouchPanning = false;
+    let touchStartX = 0, touchStartY = 0, touchScrollLeft = 0, touchScrollTop = 0;
+
+    lightboxViewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || zoomScale <= 1) return;
+      isTouchPanning = true;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchScrollLeft = lightboxViewport.scrollLeft;
+      touchScrollTop = lightboxViewport.scrollTop;
+    }, { passive: true });
+
+    lightboxViewport.addEventListener('touchmove', (e) => {
+      if (!isTouchPanning || e.touches.length !== 1 || zoomScale <= 1) return;
+      if (e.cancelable) e.preventDefault();
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      lightboxViewport.scrollLeft = touchScrollLeft - dx;
+      lightboxViewport.scrollTop = touchScrollTop - dy;
+    }, { passive: false });
+
+    lightboxViewport.addEventListener('touchend', () => {
+      isTouchPanning = false;
+    });
+
+    window.addEventListener('resize', () => {
+      if (!lightboxModal.classList.contains('hidden')) {
+        computeFitDimensions();
+        applyZoom(true);
+      }
+    });
+
+    document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
     document.addEventListener('keydown', (e) => {
       if (!lightboxModal.classList.contains('hidden')) {
         if (e.key === 'Escape') closeLightbox();
@@ -421,7 +1152,27 @@
       if (e.key === 'ArrowLeft') goToSlide(activeSlideIndex - 1);
     });
 
-    buildMenuSlider();
+    function applyLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+      renderSignatures();
+      renderMenuSlider();
+      renderReviews();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      applyLanguage();
+    });
+
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    initStaticImages();
+    applyLanguage();
+    lucide.createIcons();
   </script>
 </body>
 </html>
