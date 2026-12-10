@@ -326,13 +326,13 @@
   </footer>
 
   <!-- =====================================================================
-       UNIVERSAL ZOOM & FREE-PAN VIEWER (BUTTONS + SCROLL + MOUSE/TOUCH DRAG)
+       UNIVERSAL ZOOM & FREE-PAN VIEWER (NO ACCIDENTAL CLOSE ON DRAG/CLICK)
   ====================================================================== -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col select-none">
     <div class="flex flex-wrap items-center justify-between px-3.5 sm:px-6 py-3 border-b border-white/10 bg-charcoal/95 gap-2 shrink-0">
       <div class="min-w-0">
         <h3 id="lightboxTitle" class="text-white font-semibold text-xs sm:text-base truncate">Menu Viewer</h3>
-        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Drag bebas kiri/kanan/atas/bawah • Tombol atau scroll untuk zoom</p>
+        <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Drag bebas kiri/kanan/atas/bawah • Tombol atau scroll untuk zoom • Klik X untuk tutup</p>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -686,7 +686,6 @@
       lightboxImg.style.width = `${targetW}px`;
       lightboxImg.style.height = `${targetH}px`;
 
-      // Lock native touch scrolling only when zoomed so custom free-pan works smoothly on mobile
       lightboxStage.style.touchAction = zoomScale > 1 ? 'none' : 'pan-x pan-y pinch-zoom';
       lightboxViewport.classList.toggle('cursor-grab', zoomScale > 1);
 
@@ -824,10 +823,8 @@
       }
     });
 
+    // Close only via explicit Close button or Escape key
     document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
-    lightboxViewport.addEventListener('click', (e) => {
-      if (e.target === lightboxViewport || e.target === lightboxStage) closeLightbox();
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
     });
