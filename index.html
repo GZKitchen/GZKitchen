@@ -47,6 +47,7 @@
       color: #F3F4F6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
+      max-width: 100%;
     }
     .glass-nav {
       background: rgba(15, 17, 16, 0.88);
@@ -62,21 +63,23 @@
 <body class="antialiased selection:bg-crimson selection:text-white">
 
   <!-- =====================================================================
-       NAVIGATION BAR
+       NAVIGATION BAR (ADAPTIVE UNTUK SEMUA UKURAN LAYAR HP & DESKTOP)
   ====================================================================== -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2">
-      <a href="#home" class="flex items-center gap-2 sm:gap-3 group shrink-0">
-        <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Brand Logo + Title -->
+      <a href="#home" class="flex items-center gap-1.5 sm:gap-3 group min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
           <img id="brandLogoImg" src="" alt="Ground Zero Kitchen Logo" class="w-full h-full object-contain scale-[1.65]" />
-          <i id="brandLogoFallbackIcon" data-lucide="flame" class="hidden w-5 h-5 text-crimson"></i>
+          <i id="brandLogoFallbackIcon" data-lucide="flame" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-crimson"></i>
         </div>
-        <div class="leading-none">
-          <span class="font-serif text-sm sm:text-base lg:text-xl font-bold tracking-wide text-white block whitespace-nowrap">GROUND ZERO</span>
-          <span class="text-[9px] lg:text-[10px] tracking-[0.18em] lg:tracking-[0.28em] text-teak uppercase font-semibold block mt-0.5 whitespace-nowrap">Kitchen • Legian</span>
+        <div class="leading-none min-w-0">
+          <span class="font-serif text-[11px] min-[375px]:text-xs sm:text-base lg:text-xl font-bold tracking-tight sm:tracking-wide text-white block truncate">GROUND ZERO</span>
+          <span class="text-[8px] min-[375px]:text-[9px] lg:text-[10px] tracking-[0.12em] sm:tracking-[0.18em] lg:tracking-[0.28em] text-teak uppercase font-semibold block mt-0.5 truncate">Kitchen • Legian</span>
         </div>
       </a>
 
+      <!-- Desktop Menu -->
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
         <a href="#about" class="hover:text-teak transition" data-i18n="nav_about">Vibe & Story</a>
         <a href="#signatures" class="hover:text-teak transition" data-i18n="nav_signatures">Signatures</a>
@@ -89,19 +92,21 @@
         </a>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <!-- Action Buttons (Compact di HP kecil, penuh di layar lebar) -->
+      <div class="flex items-center gap-1 min-[375px]:gap-1.5 sm:gap-2.5 shrink-0">
         <a href="shisha-lounge.html"
-           class="lg:hidden px-2.5 py-1.5 rounded-lg bg-tropical/50 border border-emerald-500/30 text-[11px] font-semibold text-emerald-200 hover:border-teak hover:text-teak transition flex items-center gap-1 whitespace-nowrap shrink-0">
-          <i data-lucide="wind" class="w-3 h-3 text-teak"></i>
+           class="lg:hidden px-2 py-1.5 rounded-lg bg-tropical/50 border border-emerald-500/30 text-[10px] min-[375px]:text-[11px] font-semibold text-emerald-200 hover:border-teak hover:text-teak transition flex items-center gap-1 whitespace-nowrap">
+          <i data-lucide="wind" class="w-3 h-3 text-teak hidden min-[360px]:inline"></i>
           <span>Shisha</span>
         </a>
-        <button id="langToggle" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition whitespace-nowrap shrink-0">
+        <button id="langToggle" class="px-2 py-1.5 rounded-lg border border-white/15 text-[10px] min-[375px]:text-[11px] lg:text-xs font-semibold text-gray-200 hover:border-teak hover:text-teak transition whitespace-nowrap">
           EN/ID
         </button>
         <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
-           class="bg-crimson hover:bg-crimsonHover text-white text-[11px] lg:text-sm font-semibold px-3 lg:px-5 py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1.5 whitespace-nowrap shrink-0">
-          <i data-lucide="calendar-check" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>
-          <span data-i18n="btn_book">Book Table</span>
+           class="bg-crimson hover:bg-crimsonHover text-white text-[10px] min-[375px]:text-[11px] lg:text-sm font-semibold px-2.5 sm:px-3.5 lg:px-5 py-1.5 sm:py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+          <i data-lucide="calendar-check" class="w-3 h-3 sm:w-3.5 sm:h-3.5 lg:w-4 lg:h-4"></i>
+          <span class="sm:hidden" data-i18n="btn_book_short">Book</span>
+          <span class="hidden sm:inline" data-i18n="btn_book">Book Table</span>
         </a>
       </div>
     </div>
@@ -110,42 +115,42 @@
   <!-- =====================================================================
        HERO SECTION
   ====================================================================== -->
-  <section id="home" class="relative min-h-[82vh] lg:min-h-screen flex items-center pt-20 lg:pt-20 overflow-hidden">
+  <section id="home" class="relative min-h-[82vh] lg:min-h-screen flex items-center pt-16 sm:pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <img id="heroBgImg" src="" alt="Ground Zero Kitchen Bali" class="w-full h-full object-cover object-center lg:scale-105" />
       <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/45"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/65"></div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-20">
       <div class="max-w-xl lg:max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-[11px] lg:text-xs font-semibold tracking-wide mb-5 lg:mb-6">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-[10px] sm:text-[11px] lg:text-xs font-semibold tracking-wide mb-5 lg:mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
           <span data-i18n="hero_badge">OPEN DAILY • 09.00 AM – 03.00 AM</span>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 lg:mb-6">
+        <h1 class="font-serif text-[28px] min-[375px]:text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4 lg:mb-6">
           <span data-i18n="hero_title_1">Tropical Comfort,</span><br/>
           <span class="text-teak italic" data-i18n="hero_title_2">Bold Flavors</span>
           <span data-i18n="hero_title_3">in the Heart of Legian.</span>
         </h1>
 
-        <p class="text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 lg:mb-8 max-w-lg lg:max-w-xl" data-i18n="hero_desc">
+        <p class="text-gray-300 text-xs min-[375px]:text-sm sm:text-base lg:text-lg leading-relaxed mb-6 lg:mb-8 max-w-lg lg:max-w-xl" data-i18n="hero_desc">
           From sunlit morning breakfasts and lush garden lunches to late-night steaks, cocktails, and Indonesian favorites — experience dining at Jl. Raya Legian No.56x, Kuta.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 lg:gap-4">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:gap-4">
           <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
-             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm lg:text-base font-semibold px-5 lg:px-7 py-3 lg:py-3.5 rounded-full transition shadow-xl shadow-crimson/25 flex items-center gap-2">
+             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition shadow-xl shadow-crimson/25 flex items-center gap-2">
             <span data-i18n="hero_cta_book">Reserve via Chope</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
-          <a href="#menu" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm lg:text-base font-semibold px-5 lg:px-7 py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
+          <a href="#menu" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
             <i data-lucide="book-open" class="w-4 h-4 text-teak"></i>
             <span data-i18n="hero_cta_menu">View Full Menu</span>
           </a>
           <a href="shisha-lounge.html"
-             class="bg-tropical/50 hover:bg-tropical border border-emerald-500/35 text-emerald-200 text-xs sm:text-sm lg:text-base font-semibold px-5 lg:px-7 py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
+             class="bg-tropical/50 hover:bg-tropical border border-emerald-500/35 text-emerald-200 text-xs sm:text-sm lg:text-base font-semibold px-4 sm:px-5 lg:px-7 py-2.5 sm:py-3 lg:py-3.5 rounded-full transition flex items-center gap-2">
             <i data-lucide="wind" class="w-4 h-4 text-teak"></i>
             <span data-i18n="hero_cta_shisha">Explore Shisha Lounge</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -161,25 +166,25 @@
   <section id="about" class="py-16 lg:py-24 bg-surface border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
-          <div class="space-y-3.5 sm:space-y-4">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="space-y-3 sm:space-y-4">
             <img id="aboutDayImg" src="" alt="Tropical Daylight Seating"
-                 class="w-full h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
-            <div class="p-3.5 lg:p-4 rounded-2xl bg-charcoal border border-white/10">
-              <p class="text-teak font-serif text-base lg:text-xl font-bold">09.00 – 03.00</p>
+                 class="w-full h-40 sm:h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
+            <div class="p-3 sm:p-3.5 lg:p-4 rounded-2xl bg-charcoal border border-white/10">
+              <p class="text-teak font-serif text-sm sm:text-base lg:text-xl font-bold">09.00 – 03.00</p>
               <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="about_hours_note">Breakfast, Lunch, Dinner & Late-Night Lounge</p>
             </div>
           </div>
-          <div class="pt-5 lg:pt-8 space-y-3.5 sm:space-y-4">
-            <div class="p-3.5 lg:p-4 rounded-2xl bg-tropical/30 border border-emerald-500/20">
-              <p class="text-emerald-300 font-semibold text-xs lg:text-sm flex items-center gap-1.5">
+          <div class="pt-4 sm:pt-5 lg:pt-8 space-y-3 sm:space-y-4">
+            <div class="p-3 sm:p-3.5 lg:p-4 rounded-2xl bg-tropical/30 border border-emerald-500/20">
+              <p class="text-emerald-300 font-semibold text-[11px] sm:text-xs lg:text-sm flex items-center gap-1.5">
                 <i data-lucide="trees" class="w-4 h-4 shrink-0"></i>
                 <span data-i18n="about_vibe_tag">Tropical Industrial</span>
               </p>
               <p class="text-[11px] lg:text-xs text-gray-300 mt-1" data-i18n="about_vibe_sub">Warm teak wood, lush indoor greenery & cozy bar vibes.</p>
             </div>
             <img id="aboutNightImg" src="" alt="Evening Lounge & Bar"
-                 class="w-full h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
+                 class="w-full h-40 sm:h-44 max-h-[190px] lg:max-h-none lg:h-80 object-cover rounded-2xl border border-white/10 shadow-lg" />
           </div>
         </div>
 
@@ -198,23 +203,23 @@
           <div class="mb-6 lg:mb-8">
             <a href="shisha-lounge.html"
                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-charcoal hover:bg-surfaceLight border border-teak/40 hover:border-teak text-white text-xs sm:text-sm font-semibold transition group">
-              <i data-lucide="wind" class="w-4 h-4 text-teak"></i>
+              <i data-lucide="wind" class="w-4 h-4 text-teak shrink-0"></i>
               <span data-i18n="about_shisha_cta">Visit Our Shisha Lounge Page</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 text-teak group-hover:translate-x-1 transition-transform"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-teak group-hover:translate-x-1 transition-transform shrink-0"></i>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 lg:gap-4 pt-5 lg:pt-6 border-t border-white/10">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:gap-4 pt-5 lg:pt-6 border-t border-white/10">
             <div>
-              <p class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-white">18 Hrs</p>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-white">18 Hrs</p>
               <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_1">Daily Service</p>
             </div>
             <div>
-              <p class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-teak">Asian & Western</p>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-teak">Asian & Western</p>
               <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_2">Curated Kitchen</p>
             </div>
             <div>
-              <p class="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-crimson">Legian</p>
+              <p class="font-serif text-base sm:text-xl lg:text-2xl font-bold text-crimson">Legian</p>
               <p class="text-[11px] lg:text-xs text-gray-400 mt-1" data-i18n="stat_3">Prime Kuta Spot</p>
             </div>
           </div>
@@ -277,9 +282,9 @@
         <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
            target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceLight border border-white/15 hover:border-teak text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition self-start md:self-auto">
-          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400 shrink-0"></i>
           <span data-i18n="rev_cta">Open All Reviews on Google Maps</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-teak"></i>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-teak shrink-0"></i>
         </a>
       </div>
 
@@ -298,10 +303,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-        <div class="lg:col-span-5 bg-charcoal rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
+        <div class="lg:col-span-5 bg-charcoal rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/15 border border-crimson/30 text-crimson text-[11px] font-bold uppercase tracking-wider mb-5">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
               <span data-i18n="res_badge">Instant Table Confirmation</span>
             </div>
 
@@ -341,15 +346,15 @@
 
           <div class="space-y-3">
             <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
-               class="w-full bg-crimson hover:bg-crimsonHover text-white text-sm font-bold py-3.5 lg:py-4 px-6 rounded-xl lg:rounded-2xl transition shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 text-center">
+               class="w-full bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-bold py-3.5 lg:py-4 px-5 sm:px-6 rounded-xl lg:rounded-2xl transition shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 text-center">
               <span data-i18n="res_cta">Book Now on Chope</span>
-              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
             </a>
 
             <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
                target="_blank" rel="noopener noreferrer"
-               class="w-full bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold py-3 px-5 rounded-xl transition flex items-center justify-center gap-2 text-center">
-              <i data-lucide="map-pin" class="w-4 h-4 text-teak"></i>
+               class="w-full bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold py-3 px-4 sm:px-5 rounded-xl transition flex items-center justify-center gap-2 text-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teak shrink-0"></i>
               <span data-i18n="res_gmaps">Pin & Reviews on Google Maps</span>
             </a>
           </div>
@@ -375,11 +380,11 @@
   <footer class="bg-charcoal border-t border-white/10 py-8 lg:py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 lg:gap-4 text-xs text-gray-400">
       <div class="flex items-center gap-2">
-        <i data-lucide="flame" class="w-4 h-4 text-crimson"></i>
+        <i data-lucide="flame" class="w-4 h-4 text-crimson shrink-0"></i>
         <span class="font-semibold text-white">GROUND ZERO KITCHEN</span>
         <span>• Legian, Kuta, Bali</span>
       </div>
-      <div class="flex flex-wrap items-center gap-5 lg:gap-6">
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-5 lg:gap-6">
         <a href="shisha-lounge.html" class="text-emerald-300 hover:text-teak font-semibold transition">Shisha Lounge</a>
         <a href="https://www.instagram.com/groundzerokitchen/" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Instagram</a>
         <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali"
@@ -584,6 +589,7 @@
         nav_location: 'Location',
         nav_shisha: 'Shisha Lounge',
         btn_book: 'Book Table',
+        btn_book_short: 'Book',
         hero_badge: 'OPEN DAILY • 09.00 AM – 03.00 AM',
         hero_title_1: 'Tropical Comfort,',
         hero_title_2: 'Bold Flavors',
@@ -629,6 +635,7 @@
         nav_location: 'Lokasi',
         nav_shisha: 'Shisha Lounge',
         btn_book: 'Reservasi',
+        btn_book_short: 'Booking',
         hero_badge: 'BUKA SETIAP HARI • 09.00 – 03.00 WITA',
         hero_title_1: 'Nuansa Tropis,',
         hero_title_2: 'Cita Rasa Berani',
