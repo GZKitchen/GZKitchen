@@ -245,7 +245,7 @@
   </section>
 
   <!-- =====================================================================
-       FULL MENU SECTION (SLIDABLE CAROUSEL + ZOOM IN / ZOOM OUT MODAL)
+       FULL MENU SECTION (FULL FIT CONTAIN SLIDER + ZOOM IN / ZOOM OUT MODAL)
   ====================================================================== -->
   <section id="menu" class="py-16 lg:py-24 bg-surface border-t border-white/5">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -263,17 +263,17 @@
       <!-- Slider Viewport -->
       <div class="relative bg-charcoal rounded-2xl lg:rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
         <div id="menuTrack"
-             class="flex transition-transform duration-300 ease-out select-none cursor-grab active:cursor-grabbing"
+             class="flex items-start transition-transform duration-300 ease-out select-none cursor-grab active:cursor-grabbing"
              style="touch-action: pan-y;">
         </div>
 
         <button id="prevMenuBtn" type="button" aria-label="Previous Menu"
-                class="hidden sm:flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-charcoal/85 hover:bg-teak text-white hover:text-charcoal border border-white/15 transition absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-10 shadow-lg">
+                class="hidden sm:flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-charcoal/90 hover:bg-teak text-white hover:text-charcoal border border-white/20 transition absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-10 shadow-lg">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
 
         <button id="nextMenuBtn" type="button" aria-label="Next Menu"
-                class="hidden sm:flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-charcoal/85 hover:bg-teak text-white hover:text-charcoal border border-white/15 transition absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-10 shadow-lg">
+                class="hidden sm:flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-charcoal/90 hover:bg-teak text-white hover:text-charcoal border border-white/20 transition absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-10 shadow-lg">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
@@ -601,8 +601,8 @@
           badgeId: 'MENU MAKANAN',
           titleEn: 'Food Menu — Small Bites, Mains, Steak & Local Delicacy',
           titleId: 'Menu Makanan — Small Bites, Mains, Steak & Local Delicacy',
-          descEn: 'Tap image to zoom in on small bites, main courses, steaks, and local favorites.',
-          descId: 'Klik gambar untuk memperbesar daftar makanan, steak, dan hidangan khas.',
+          descEn: 'Full menu sheet shown without cropping. Tap to zoom in closer.',
+          descId: 'Lembaran menu tampil utuh tanpa terpotong. Klik untuk zoom lebih dekat.',
           src: 'images/menu-food.jpg',
           fallback: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1400&q=80'
         },
@@ -614,8 +614,8 @@
           badgeId: 'MENU MINUMAN',
           titleEn: 'Drink Menu — Juices, Coffee, Beers & Buy 1 Get 1 Cocktails',
           titleId: 'Menu Minuman — Jus, Kopi, Bir & Promo Buy 1 Get 1 Cocktail',
-          descEn: 'Tap image to zoom in on juices, coffee, beers, and cocktail selections.',
-          descId: 'Klik gambar untuk memperbesar daftar jus, kopi, bir, dan koktail.',
+          descEn: 'Full drink menu shown without cropping. Tap to zoom in closer.',
+          descId: 'Lembaran menu minuman tampil utuh tanpa terpotong. Klik untuk zoom lebih dekat.',
           src: 'images/menu-drinks.jpg',
           fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80'
         },
@@ -627,8 +627,8 @@
           badgeId: 'MENU SARAPAN',
           titleEn: 'Breakfast Menu — Morning Plates & Start-of-Day Specials',
           titleId: 'Menu Sarapan — Hidangan Pagi & Pilihan Pembuka Hari',
-          descEn: 'Tap image to zoom in on morning breakfast choices starting from 09.00 AM.',
-          descId: 'Klik gambar untuk memperbesar pilihan menu sarapan mulai jam 09.00 pagi.',
+          descEn: 'Full breakfast menu shown without cropping. Tap to zoom in closer.',
+          descId: 'Lembaran menu sarapan tampil utuh tanpa terpotong. Klik untuk zoom lebih dekat.',
           src: 'images/menu-breakfast.jpg',
           fallback: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=80'
         }
@@ -669,7 +669,7 @@
         sig_sub: 'Our most-loved plates straight from @groundzerokitchen. Tap any photo to inspect in full detail.',
         menu_eyebrow: 'COMPLETE CATALOG',
         menu_heading: 'Full Food & Drink Menu',
-        menu_desc: 'Swipe or click tabs/arrows to browse Food, Drink, and Breakfast menus, then tap any sheet to zoom in.',
+        menu_desc: 'Full menu sheets shown without cropping. Swipe or click tabs/arrows to switch menus, and tap to zoom in.',
         zoom_hint: 'Click to Open & Zoom',
         swipe_hint: 'Swipe / Arrow Keys',
         rev_eyebrow: 'GUEST FEEDBACK',
@@ -716,7 +716,7 @@
         sig_sub: 'Hidangan paling favorit dari @groundzerokitchen. Klik foto untuk melihat detail lebih besar.',
         menu_eyebrow: 'KATALOG LENGKAP',
         menu_heading: 'Full Menu Makanan & Minuman',
-        menu_desc: 'Geser atau klik tab/panah untuk berpindah antara Menu Makanan, Minuman, dan Sarapan, lalu klik gambar untuk zoom.',
+        menu_desc: 'Lembaran menu tampil utuh tanpa terpotong. Geser atau klik tab/panah untuk pindah menu, lalu klik untuk zoom.',
         zoom_hint: 'Klik untuk Buka & Zoom',
         swipe_hint: 'Geser / Tombol Panah',
         rev_eyebrow: 'ULASAN PENGUNJUNG',
@@ -840,17 +840,16 @@
         const slideEl = document.createElement('div');
         slideEl.className = 'w-full shrink-0 flex flex-col';
         slideEl.innerHTML = `
-          <div class="relative aspect-[16/10] sm:aspect-[16/9] max-h-[360px] sm:max-h-[500px] w-full overflow-hidden bg-black group cursor-pointer">
+          <div class="relative w-full bg-black/85 flex items-center justify-center p-2 sm:p-5 lg:p-6 group cursor-pointer">
             <img src="${slide.src}" onerror="this.onerror=null;this.src='${slide.fallback}'" alt="${title}"
                  draggable="false"
-                 class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+                 class="w-full h-auto max-h-[75vh] object-contain rounded-lg transition duration-300" />
 
             <span class="absolute top-3 left-3 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-crimson text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow-md pointer-events-none">
               ${badge}
             </span>
 
-            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition pointer-events-none">
+            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 group-hover:bg-teak group-hover:text-charcoal transition pointer-events-none shadow-lg">
               <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
               <span>${zoomLabel}</span>
             </div>
