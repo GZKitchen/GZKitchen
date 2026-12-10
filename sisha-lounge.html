@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shisha Lounge | Ground Zero Kitchen — Legian, Bali</title>
+  <meta name="description" content="Shisha Lounge at Ground Zero Kitchen, Jl. Raya Legian No.56x, Kuta, Bali. Open daily 09.00 AM – 03.00 AM." />
+  <link id="siteFavicon" rel="icon" type="image/png" href="images/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#0F1110',
+            surface: '#171A18',
+            surfaceLight: '#202422',
+            teak: '#C88A55',
+            teakLight: '#E0A978',
+            tropical: '#1F4E3D',
+            crimson: '#D93829',
+            crimsonHover: '#B82B1E'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      background-color: #0F1110;
+      color: #F3F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: clip;
+    }
+    .glass-nav {
+      background: rgba(15, 17, 16, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center overflow-hidden shrink-0">
+          <img id="brandLogoImg" src="images/logo.png" alt="Ground Zero Kitchen Logo" class="w-full h-full object-contain scale-[1.65]"
+               onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');" />
+          <i id="brandLogoFallback" data-lucide="flame" class="hidden w-5 h-5 text-crimson"></i>
+        </div>
+        <div class="leading-none">
+          <span class="font-serif text-sm sm:text-base lg:text-xl font-bold tracking-wide text-white block whitespace-nowrap">GROUND ZERO</span>
+          <span class="text-[9px] lg:text-[10px] tracking-[0.18em] lg:tracking-[0.28em] text-teak uppercase font-semibold block mt-0.5 whitespace-nowrap">Shisha Lounge • Legian</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="index.html" class="hover:text-teak transition">Main Restaurant</a>
+        <a href="#lounge-vibe" class="hover:text-teak transition">Lounge Vibe</a>
+        <a href="#lounge-experience" class="hover:text-teak transition">What to Expect</a>
+        <a href="index.html#menu" class="hover:text-teak transition">Menu</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html"
+           class="px-3 py-2 rounded-full border border-white/15 hover:border-teak text-gray-200 hover:text-teak text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Back to Main</span>
+        </a>
+        <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D"
+           target="_blank" rel="noopener noreferrer"
+           class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-4 py-2 lg:py-2.5 rounded-full transition shadow-lg shadow-crimson/20 flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="calendar-check" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>
+          <span>Book Table</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO LOUNGE -->
+  <section id="lounge-vibe" class="relative min-h-[75vh] lg:min-h-[85vh] flex items-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="images/interior-night.jpg"
+           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1800&q=80'"
+           alt="Ground Zero Kitchen Shisha Lounge" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tropical/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide mb-5">
+          <i data-lucide="wind" class="w-3.5 h-3.5"></i>
+          <span>SHISHA LOUNGE • OPEN DAILY 09.00 AM – 03.00 AM</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+          Late-Night Sessions at<br/>
+          <span class="text-teak italic">Ground Zero</span> Shisha Lounge.
+        </h1>
+
+        <p class="text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-xl">
+          Unwind in Legian with smooth shisha sessions, attentive service, signature drinks, and a laid-back lounge atmosphere right inside Ground Zero Kitchen.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D"
+             target="_blank" rel="noopener noreferrer"
+             class="bg-crimson hover:bg-crimsonHover text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition shadow-xl shadow-crimson/25 flex items-center gap-2">
+            <span>Reserve Lounge Spot</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="index.html#menu"
+             class="bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-teak"></i>
+            <span>View Drink & Food Menu</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="lounge-experience" class="py-16 lg:py-24 bg-surface border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-teak text-xs font-bold tracking-[0.25em] uppercase">LOUNGE HIGHLIGHTS</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-2">Built for Chill Nights & Group Hangouts</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-charcoal rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-teak/15 border border-teak/30 flex items-center justify-center text-teak mb-4">
+            <i data-lucide="cloud-fog" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white mb-2">Smooth Shisha Sessions</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Relaxed seating for solo unwinds, couples, or groups looking for a steady, flavorful session in Kuta.
+          </p>
+        </div>
+
+        <div class="bg-charcoal rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson mb-4">
+            <i data-lucide="wine" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white mb-2">Cocktails & Late-Night Bites</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Pair your session with cold drinks, cocktails, and sharing plates from the main kitchen until 03.00 AM.
+          </p>
+        </div>
+
+        <div class="bg-charcoal rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-tropical/50 border border-emerald-500/30 flex items-center justify-center text-emerald-300 mb-4">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white mb-2">Jl. Raya Legian No.56x</h3>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            Easy to reach in Legian, Kuta, with warm teak interiors and attentive team support throughout the night.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <i data-lucide="flame" class="w-4 h-4 text-crimson"></i>
+        <span class="font-semibold text-white">GROUND ZERO KITCHEN</span>
+        <span>• Shisha Lounge, Legian</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-teak transition">Main Page</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ground+Zero+Kitchen+Jl.+Raya+Legian+No.56x+Kuta+Bali" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Google Maps</a>
+        <span>© <span id="yearNow"></span> Ground Zero Kitchen</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
