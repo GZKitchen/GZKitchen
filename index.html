@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ground Zero Kitchen | Restaurant & Lounge in Legian, Bali</title>
   <meta name="description" content="Ground Zero Kitchen at Jl. Raya Legian No.56x, Kuta, Bali. Open daily 09.00 AM – 03.00 AM. Tropical modern dining, signature Indonesian & Western dishes, steaks, and cocktails." />
+  <link id="siteFavicon" rel="icon" type="image/png" href="images/logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -61,13 +62,14 @@
 <body class="antialiased selection:bg-crimson selection:text-white">
 
   <!-- =====================================================================
-       NAVIGATION BAR (ONE-LINE ON MOBILE, FULL NAV ON PC)
+       NAVIGATION BAR (WITH OFFICIAL LOGO SLOT)
   ====================================================================== -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2">
       <a href="#home" class="flex items-center gap-2 sm:gap-3 group shrink-0">
-        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-crimson/15 border border-crimson/40 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-white transition shrink-0">
-          <i data-lucide="flame" class="w-4 h-4 lg:w-5 lg:h-5"></i>
+        <div class="w-9 h-9 lg:w-11 lg:h-11 rounded-xl bg-white/95 border border-white/20 p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <img id="brandLogoImg" src="" alt="Ground Zero Kitchen Logo" class="w-full h-full object-contain" />
+          <i id="brandLogoFallbackIcon" data-lucide="flame" class="hidden w-5 h-5 text-crimson"></i>
         </div>
         <div class="leading-none">
           <span class="font-serif text-sm sm:text-base lg:text-xl font-bold tracking-wide text-white block whitespace-nowrap">GROUND ZERO</span>
@@ -228,7 +230,6 @@
         </p>
       </div>
 
-      <!-- 2 Menu Sheets Grid (Food Menu & Drink Menu) -->
       <div id="menuSheetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"></div>
 
       <p class="text-center text-[11px] lg:text-xs text-gray-500 mt-7 lg:mt-8 tracking-wide uppercase">
@@ -334,7 +335,6 @@
         <p id="lightboxSub" class="text-[11px] text-gray-400 truncate">Use Zoom In / Zoom Out or drag to read details</p>
       </div>
 
-      <!-- Zoom Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="zoomOutBtn" type="button" title="Zoom Out"
                 class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition">
@@ -360,7 +360,6 @@
       </div>
     </div>
 
-    <!-- Scrollable & Draggable Canvas -->
     <div id="lightboxViewport" class="flex-1 overflow-auto flex items-center justify-center p-3 sm:p-8 cursor-grab active:cursor-grabbing">
       <img id="lightboxImg" src="" alt="Menu Preview"
            class="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl transition-transform duration-200 origin-center" />
@@ -372,6 +371,10 @@
   ====================================================================== -->
   <script>
     const SITE_ASSETS = {
+      logo: {
+        src: 'images/logo.png',
+        favicon: 'images/logo.png'
+      },
       heroBg: {
         src: 'images/hero.jpg',
         fallback: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80'
@@ -434,7 +437,6 @@
           descId: 'Sayap ayam saus BBQ, pasta, dan aneka hidangan sharing yang pas menemani santai malam.'
         }
       ],
-      // 2 Menu Sheets (Export gambar dari PDF Food & Drink Menu ke folder images/)
       menuSheets: [
         {
           id: 'food-menu',
@@ -547,6 +549,24 @@
     }
 
     function initStaticImages() {
+      const logoImg = document.getElementById('brandLogoImg');
+      const logoFallbackIcon = document.getElementById('brandLogoFallbackIcon');
+      const faviconEl = document.getElementById('siteFavicon');
+
+      if (SITE_ASSETS.logo && SITE_ASSETS.logo.src) {
+        logoImg.src = SITE_ASSETS.logo.src;
+        if (faviconEl && SITE_ASSETS.logo.favicon) {
+          faviconEl.href = SITE_ASSETS.logo.favicon;
+        }
+        logoImg.onerror = function () {
+          this.classList.add('hidden');
+          logoFallbackIcon.classList.remove('hidden');
+        };
+      } else {
+        logoImg.classList.add('hidden');
+        logoFallbackIcon.classList.remove('hidden');
+      }
+
       setImgWithFallback(document.getElementById('heroBgImg'), SITE_ASSETS.heroBg);
       setImgWithFallback(document.getElementById('aboutDayImg'), SITE_ASSETS.aboutDay);
       setImgWithFallback(document.getElementById('aboutNightImg'), SITE_ASSETS.aboutNight);
@@ -575,8 +595,7 @@
           </div>
         `;
         card.addEventListener('click', () => {
-          const imgSrc = card.querySelector('img').src;
-          openLightbox(imgSrc, item.title, desc);
+          openLightbox(item.src, item.title, desc, item.fallback);
         });
         grid.appendChild(card);
       });
@@ -614,8 +633,7 @@
         `;
 
         card.addEventListener('click', () => {
-          const activeSrc = card.querySelector('img').src;
-          openLightbox(activeSrc, title, I18N[currentLang].menu_desc);
+          openLightbox(sheet.src, title, I18N[currentLang].menu_desc, sheet.fallback);
         });
 
         grid.appendChild(card);
@@ -624,7 +642,6 @@
       lucide.createIcons();
     }
 
-    // Lightbox Zoom & Pan Controls
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxTitle = document.getElementById('lightboxTitle');
@@ -646,9 +663,16 @@
       }
     }
 
-    function openLightbox(src, title, subtitle) {
+    function openLightbox(src, title, subtitle, fallbackSrc = '') {
       zoomScale = 1;
+      lightboxImg.onerror = null;
       lightboxImg.src = src;
+      if (fallbackSrc) {
+        lightboxImg.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackSrc;
+        };
+      }
       lightboxTitle.textContent = title;
       lightboxSub.textContent = subtitle;
       applyZoom();
@@ -677,7 +701,6 @@
       applyZoom();
     });
 
-    // Drag-to-scroll inside zoomed menu viewer
     let isDragging = false;
     let startX = 0, startY = 0, scrollLeft = 0, scrollTop = 0;
 
