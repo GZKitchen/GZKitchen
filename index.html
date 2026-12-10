@@ -81,6 +81,7 @@
         <a href="#about" class="hover:text-teak transition" data-i18n="nav_about">Vibe & Story</a>
         <a href="#signatures" class="hover:text-teak transition" data-i18n="nav_signatures">Signatures</a>
         <a href="#menu" class="hover:text-teak transition" data-i18n="nav_menu">Full Menu</a>
+        <a href="#reviews" class="hover:text-teak transition" data-i18n="nav_reviews">Reviews</a>
         <a href="#location" class="hover:text-teak transition" data-i18n="nav_location">Location</a>
       </nav>
 
@@ -239,13 +240,41 @@
   </section>
 
   <!-- =====================================================================
+       GOOGLE MAPS REVIEWS SECTION (CURATED 5-STAR REVIEWS + MASKED NAMES)
+  ====================================================================== -->
+  <section id="reviews" class="py-16 lg:py-24 bg-charcoal border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 lg:mb-12 gap-4">
+        <div>
+          <span class="text-teak text-[11px] lg:text-xs font-bold tracking-[0.25em] uppercase" data-i18n="rev_eyebrow">GUEST FEEDBACK</span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 lg:mt-2" data-i18n="rev_heading">5-Star Google Maps Reviews</h2>
+        </div>
+
+        <a href="https://www.google.com/maps/place/Ground+Zero+Kitchen/@-8.7173926,115.1742324,20.75z/data=!4m15!1m8!3m7!1s0x2dd246b99f7711c7:0xaf705e6f432f512b!2sJl.+Raya+Legian+No.56x,+Kuta,+Kec.+Kuta,+Kabupaten+Badung,+Bali+80361!3b1!8m2!3d-8.7174834!4d115.1742943!16s%2Fg%2F11tmk2gldc!3m5!1s0x2dd2479dd817f0a1:0xcc5ad6f3ad5f5936!8m2!3d-8.7174461!4d115.1743418!16s%2Fg%2F11tk9_jw34?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceLight border border-white/15 hover:border-teak text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition self-start md:self-auto">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+          <span data-i18n="rev_cta">Open All Reviews on Google Maps</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-teak"></i>
+        </a>
+      </div>
+
+      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6"></div>
+
+      <p class="text-xs text-gray-500 mt-6" data-i18n="rev_note">
+        Reviewer names are partially masked for privacy while keeping verified 5-star guest ratings intact.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        CHOPE RESERVATION & LOCATION SECTION
   ====================================================================== -->
-  <section id="location" class="py-16 lg:py-24 bg-charcoal border-t border-white/5">
+  <section id="location" class="py-16 lg:py-24 bg-surface border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
 
-        <div class="lg:col-span-5 bg-surface rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
+        <div class="lg:col-span-5 bg-charcoal rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10 flex flex-col justify-between shadow-2xl">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/15 border border-crimson/30 text-crimson text-[11px] font-bold uppercase tracking-wider mb-5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -286,17 +315,26 @@
             </div>
           </div>
 
-          <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
-             class="w-full bg-crimson hover:bg-crimsonHover text-white text-sm font-bold py-3.5 lg:py-4 px-6 rounded-xl lg:rounded-2xl transition shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 text-center">
-            <span data-i18n="res_cta">Book Now on Chope</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
+          <div class="space-y-3">
+            <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer"
+               class="w-full bg-crimson hover:bg-crimsonHover text-white text-sm font-bold py-3.5 lg:py-4 px-6 rounded-xl lg:rounded-2xl transition shadow-lg shadow-crimson/25 flex items-center justify-center gap-2 text-center">
+              <span data-i18n="res_cta">Book Now on Chope</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+
+            <a href="https://www.google.com/maps/place/Ground+Zero+Kitchen/@-8.7173926,115.1742324,20.75z/data=!4m15!1m8!3m7!1s0x2dd246b99f7711c7:0xaf705e6f432f512b!2sJl.+Raya+Legian+No.56x,+Kuta,+Kec.+Kuta,+Kabupaten+Badung,+Bali+80361!3b1!8m2!3d-8.7174834!4d115.1742943!16s%2Fg%2F11tmk2gldc!3m5!1s0x2dd2479dd817f0a1:0xcc5ad6f3ad5f5936!8m2!3d-8.7174461!4d115.1743418!16s%2Fg%2F11tk9_jw34?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
+               target="_blank" rel="noopener noreferrer"
+               class="w-full bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold py-3 px-5 rounded-xl transition flex items-center justify-center gap-2 text-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teak"></i>
+              <span data-i18n="res_gmaps">Pin & Reviews on Google Maps</span>
+            </a>
+          </div>
         </div>
 
-        <div class="lg:col-span-7 rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 min-h-[260px] lg:min-h-[380px] bg-surface relative">
+        <div class="lg:col-span-7 rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 min-h-[260px] lg:min-h-[380px] bg-charcoal relative">
           <iframe
             title="Ground Zero Kitchen Location Map"
-            src="https://www.google.com/maps?q=Jl.+Raya+Legian+No.56x,+Kuta,+Badung,+Bali+80361&output=embed"
+            src="https://www.google.com/maps?q=-8.7174461,115.1743418&hl=en&z=18&output=embed"
             class="w-full h-full min-h-[260px] lg:min-h-[380px] border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition duration-500"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
@@ -317,8 +355,10 @@
         <span class="font-semibold text-white">GROUND ZERO KITCHEN</span>
         <span>• Legian, Kuta, Bali</span>
       </div>
-      <div class="flex items-center gap-5 lg:gap-6">
+      <div class="flex flex-wrap items-center gap-5 lg:gap-6">
         <a href="https://www.instagram.com/groundzerokitchen/" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Instagram</a>
+        <a href="https://www.google.com/maps/place/Ground+Zero+Kitchen/@-8.7173926,115.1742324,20.75z/data=!4m15!1m8!3m7!1s0x2dd246b99f7711c7:0xaf705e6f432f512b!2sJl.+Raya+Legian+No.56x,+Kuta,+Kec.+Kuta,+Kabupaten+Badung,+Bali+80361!3b1!8m2!3d-8.7174834!4d115.1742943!16s%2Fg%2F11tmk2gldc!3m5!1s0x2dd2479dd817f0a1:0xcc5ad6f3ad5f5936!8m2!3d-8.7174461!4d115.1743418!16s%2Fg%2F11tk9_jw34?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Google Maps</a>
         <a href="https://www.chope.co/bali-restaurants/restaurant/ground-zero-kitchen-kuta?rwg_token=ALcMQYb3iHxoCvv8pcN7jEnp7M-TwhECJpCOaiPeFkUhC126vrBxc-F1GzUc0olCwXKx-EbhZIu9wL-gMdJCulcztdg4jyfYF9dPTh87RPkhQZ7MmiOCoeY%3D" target="_blank" rel="noopener noreferrer" class="hover:text-teak transition">Chope Reservation</a>
         <span>© <span id="yearNow"></span> Ground Zero Kitchen</span>
       </div>
@@ -370,9 +410,57 @@
   </div>
 
   <!-- =====================================================================
-       SITE ASSETS CONFIGURATION
+       SITE ASSETS & CURATED REVIEWS CONFIGURATION
   ====================================================================== -->
   <script>
+    const GMAPS_PLACE_URL = 'https://www.google.com/maps/place/Ground+Zero+Kitchen/@-8.7173926,115.1742324,20.75z/data=!4m15!1m8!3m7!1s0x2dd246b99f7711c7:0xaf705e6f432f512b!2sJl.+Raya+Legian+No.56x,+Kuta,+Kec.+Kuta,+Kabupaten+Badung,+Bali+80361!3b1!8m2!3d-8.7174834!4d115.1742943!16s%2Fg%2F11tmk2gldc!3m5!1s0x2dd2479dd817f0a1:0xcc5ad6f3ad5f5936!8m2!3d-8.7174461!4d115.1743418!16s%2Fg%2F11tk9_jw34?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D';
+
+    function maskReviewerName(rawName) {
+      const parts = String(rawName || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'G***';
+      return parts
+        .map((word) => {
+          if (word.length <= 1) return `${word}***`;
+          return `${word[0]}***`;
+        })
+        .join(' ');
+    }
+
+    const FEATURED_REVIEWS = [
+      {
+        author: 'Valentina La Rosa',
+        rating: 5,
+        timeEn: 'a week ago',
+        timeId: 'seminggu lalu',
+        quote: 'Incredibly tasty food! Nice staff and relaxing ambiance. Wonderful experience at Ground Zero Kitchen. Such a pity we discovered this place on our last day in Bali. Highly recommended.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
+      },
+      {
+        author: 'Febi Ani',
+        rating: 5,
+        timeEn: '3 weeks ago',
+        timeId: '3 minggu lalu',
+        quote: 'Pelayanannya bintang 5 bgt pokoknya. Td aku takeaway aja dibantu ngiket pizzanya dimotor karna jauh bgtttt. Staffnya pokoknya amazinggg. Rasa pizzanya juga enak enak bgttttt 😍😍',
+        subScores: 'Makanan: 5 • Layanan: 5 • Suasana: 5'
+      },
+      {
+        author: 'Vojtěch Uher',
+        rating: 5,
+        timeEn: 'a month ago',
+        timeId: 'sebulan lalu',
+        quote: 'Our favorite place to eat in Kuta. The quality of food is very high, staff is friendly and live music is a nice touch.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
+      },
+      {
+        author: 'Sammy Gokce',
+        rating: 5,
+        timeEn: 'a month ago',
+        timeId: 'sebulan lalu',
+        quote: 'Shisha is very good. They are very attentive. Dini was amazing with me and to what i have seen with all the customer. The service is out of this world. Nice place to dine out and party afterwards. Amazing drinks. Try the caipiroska. You wont regret it.',
+        subScores: 'Food: 5 • Service: 5 • Atmosphere: 5'
+      }
+    ];
+
     const SITE_ASSETS = {
       logo: {
         src: 'images/logo.png',
@@ -467,6 +555,7 @@
         nav_about: 'Vibe & Story',
         nav_signatures: 'Signatures',
         nav_menu: 'Full Menu',
+        nav_reviews: 'Reviews',
         nav_location: 'Location',
         btn_book: 'Book Table',
         hero_badge: 'OPEN DAILY • 09.00 AM – 03.00 AM',
@@ -493,16 +582,22 @@
         menu_heading: 'Full Food & Drink Menu',
         menu_desc: 'Select either menu sheet below to open a high-detail viewer with Zoom In and Zoom Out controls.',
         zoom_hint: 'Click to Open & Zoom',
+        rev_eyebrow: 'GUEST FEEDBACK',
+        rev_heading: '5-Star Google Maps Reviews',
+        rev_cta: 'Open All Reviews on Google Maps',
+        rev_note: 'Reviewer names are partially masked for privacy while keeping verified 5-star guest ratings intact.',
         res_badge: 'Instant Table Confirmation',
         res_title: 'Reserve Your Table',
         res_desc: 'Planning a group dinner, date night, or late-night drinks in Legian? Secure your spot instantly through our official Chope booking partner.',
         res_hours_title: 'Open Every Day',
-        res_cta: 'Book Now on Chope'
+        res_cta: 'Book Now on Chope',
+        res_gmaps: 'Pin & Reviews on Google Maps'
       },
       id: {
         nav_about: 'Suasana',
         nav_signatures: 'Menu Andalan',
         nav_menu: 'Daftar Menu',
+        nav_reviews: 'Review',
         nav_location: 'Lokasi',
         btn_book: 'Reservasi',
         hero_badge: 'BUKA SETIAP HARI • 09.00 – 03.00 WITA',
@@ -529,11 +624,16 @@
         menu_heading: 'Full Menu Makanan & Minuman',
         menu_desc: 'Klik salah satu lembaran menu di bawah untuk membuka tampilan detail dengan tombol Zoom In dan Zoom Out.',
         zoom_hint: 'Klik untuk Buka & Zoom',
+        rev_eyebrow: 'ULASAN PENGUNJUNG',
+        rev_heading: 'Review Bintang 5 Google Maps',
+        rev_cta: 'Buka Semua Review di Google Maps',
+        rev_note: 'Nama pengulas disamarkan sebagian demi menjaga privasi namun rating bintang 5 tetap ditampilkan.',
         res_badge: 'Konfirmasi Meja Instan',
         res_title: 'Reservasi Meja Anda',
         res_desc: 'Berencana makan malam bersama keluarga, pasangan, atau bersantai malam di Legian? Amankan meja Anda langsung lewat mitra resmi Chope kami.',
         res_hours_title: 'Buka Setiap Hari',
-        res_cta: 'Booking Sekarang via Chope'
+        res_cta: 'Booking Sekarang via Chope',
+        res_gmaps: 'Titik Lokasi & Review Google Maps'
       }
     };
 
@@ -641,6 +741,40 @@
           openLightbox(sheet.src, title, I18N[currentLang].menu_desc, sheet.fallback);
         });
 
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      grid.innerHTML = '';
+
+      FEATURED_REVIEWS.forEach((rev) => {
+        const starsCount = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+        const starsHtml = Array.from({ length: starsCount })
+          .map(() => `<i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>`)
+          .join('');
+        const timeText = currentLang === 'en' ? rev.timeEn : rev.timeId;
+        const maskedName = maskReviewerName(rev.author);
+
+        const card = document.createElement('article');
+        card.className = 'bg-surface rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1">${starsHtml}</div>
+              <span class="text-[11px] text-gray-400">${timeText}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">"${rev.quote}"</p>
+            ${rev.subScores ? `<p class="text-[11px] text-teak/90 mt-3 font-medium">${rev.subScores}</p>` : ''}
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white tracking-wide">${maskedName}</span>
+            <a href="${GMAPS_PLACE_URL}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-teak hover:underline">Google Maps</a>
+          </div>
+        `;
         grid.appendChild(card);
       });
 
@@ -756,14 +890,12 @@
       lightboxViewport.scrollTop = Math.max(0, (lightboxViewport.scrollHeight - lightboxViewport.clientHeight) / 2);
     });
 
-    // Scroll wheel to zoom in/out inside viewer
     lightboxViewport.addEventListener('wheel', (e) => {
       e.preventDefault();
       const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
       setZoomLevel(zoomScale + delta, true);
     }, { passive: false });
 
-    // Free drag-to-pan (Mouse)
     let isMouseDragging = false;
     let mouseStartX = 0, mouseStartY = 0, mouseScrollLeft = 0, mouseScrollTop = 0;
 
@@ -790,7 +922,6 @@
       lightboxViewport.classList.remove('cursor-grabbing');
     });
 
-    // Free drag-to-pan (Mobile / Touch — left, right, up, down)
     let isTouchPanning = false;
     let touchStartX = 0, touchStartY = 0, touchScrollLeft = 0, touchScrollTop = 0;
 
@@ -823,7 +954,6 @@
       }
     });
 
-    // Close only via explicit Close button or Escape key
     document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
@@ -838,6 +968,7 @@
       });
       renderSignatures();
       renderMenuSheets();
+      renderReviews();
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
